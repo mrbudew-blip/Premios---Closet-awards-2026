@@ -26,4 +26,5 @@ figura distinta para cada premio. Cada premio sale como un único STL listo para
 | Desaparecid@ | sin figura: solo la base (`figuras/desaparecido/premio.scad`) | aprobado |
 | Siempre tarde | `figuras/siempre_tarde/figura_v1.stl` (solo la figura) | aprobado |
 | El más sabio | `figuras/sabio/figura_v1.stl` (solo la figura) | aprobado |
+| Correa del año | `figuras/correa/figura_v1.stl` (solo la figura) | aprobado |
 
