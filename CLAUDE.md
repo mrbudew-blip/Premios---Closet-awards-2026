@@ -4,7 +4,9 @@
 - Impresora: Elegoo Saturn 4 Ultra 16K — plato ≈ 211.68 x 118.37 mm, altura máx 220 mm.
 - La base y el montaje del premio se hacen en OpenSCAD (.scad); las figuras se esculpen en Python
   y llegan a OpenSCAD como STL (ver "Cómo se hace una figura"). Unidades: mm. Salida: STL en salida/stl/.
-- Foto de referencia de la base: lib/ref/base_foto.webp (placa dorada inclinada, texto negro serif).
+- Foto de referencia de la base: lib/ref/base_foto.webp (forma: placa dorada inclinada) y formato de la
+  placa (v2, pedido por el usuario): lib/ref/placa_closet_awards.webp → logo THE / CLOSET / AWARDS a la
+  izquierda, raya vertical y, a la derecha, el título del premio y la fecha.
 - La base vive en lib/base_premio.scad:  base_premio(titulo, fecha, escala) { figura(); }
   NUNCA reescribir la base dentro de una figura; si hay que cambiarla, se cambia en lib/.
 - Cada figura va en figuras/<nombre>/ con module figura(): pies en z=0, centrada en XY y
@@ -13,9 +15,13 @@
 - Las figuras SIEMPRE se diseñan a escala 1. El parámetro `escala` de base_premio() escala todo
   (base + texto + figura) de forma uniforme al exportar (p. ej. 1.4 para el MVP).
 - base_premio() hunde la figura 0.2 mm en la base (EMBED) para que salga un único sólido.
-- Título de la placa: texto o lista de 1-2 textos. ~20 caracteres por línea como máximo; si las
-  letras salen < 3.5 mm la base avisa con un ECHO "AVISO". Texto grabado en Liberation Serif Bold
-  (título y fecha; la fecha en negrita también para que los trazos finos aguanten en resina).
+- Título de la placa: un texto; la base lo ajusta solo al hueco (mide el ancho real con textmetrics) y,
+  si en una línea las mayúsculas quedarían < 3,5 mm, lo parte en dos (o se le da la lista de 2 líneas).
+  Con ~14 caracteres sale en una línea de 3,7-5 mm. Si sale < 3,4 mm la base avisa con un ECHO "AVISO".
+  TODO el contenido de la placa va grabado hacia dentro 0,8 mm (hendiduras para pintar): CLOSET en
+  Palatino Linotype Bold, THE/AWARDS en Bahnschrift SemiBold, título en Bahnschrift SemiBold Condensed
+  y fecha en Bahnschrift Condensed (fuentes de Windows). La v1 de la base llevaba solo título y fecha en Liberation Serif Bold,
+  grabados 0,4 mm.
 - Ejecutar OpenSCAD por línea de comandos: "C:\Program Files\OpenSCAD (Nightly)\openscad.com"
   -o salida.stl|salida.png [--imgsize=1400,900 --camera=ojoX,ojoY,ojoZ,centroX,centroY,centroZ
   --projection=p --colorscheme=Tomorrow] archivo.scad
@@ -30,7 +36,7 @@
   salida/previews/ y revisarlas; al usuario se le enseñan las fotos en oro (render_oro.ps1).
   Seguir el proceso de 11 pasos de PLAN_PREMIOS_3D.md.
 - Al cerrar una figura: apuntarla en figuras/INDICE.md y añadir aquí las lecciones aprendidas.
-- Fecha por defecto en la placa: 28 / 12 / 2026.
+- Fecha por defecto en la placa: 28/12/2026 (la base quita los espacios: "28 / 12 / 2026" sale igual).
 - Git: repositorio en https://github.com/mrbudew-blip/Premios---Closet-awards-2026 (rama main).
   Solo se sube lo que el usuario da por bueno: cada figura o cambio se trabaja en una rama
   (p. ej. figura/<premio>-vN), y cuando el usuario lo aprueba se hace commit, se une a main y se sube.
@@ -68,6 +74,8 @@
   Imprimibilidad: python figura_vN.py --revisar (paredes < 1,2 mm y rendijas < 0,6 mm, a escala 1).
 - figura_vN.scad solo importa el STL dentro de module figura(); premio.scad lo une a la base con
   use <figura_vN.scad>. Si cambias el .py, vuelve a ejecutarlo antes de exportar el premio.
+  Excepción: muebles y objetos de caras planas (el armario de «closet») se hacen directamente en
+  figura_vN.scad, sin .py ni STL de figura (ver lecciones de «Closet»).
 - STL final + comprobación: herramientas\vistas.ps1 -Archivo figuras\<n>\premio.scad -Nombre <n>_vN -Stl
   (STL binario en salida/stl/, 4 vistas OpenSCAD y revisión: piezas sueltas = 1, aristas defectuosas = 0).
   Revisar cualquier STL suelto: python herramientas\revisar_stl.py archivo.stl
@@ -75,6 +83,9 @@
   [-Vistas "frontal,lateral,tres_cuartos,superior,detalle" -Muestras 128 -Px 1200]
   Para probar rápido: -Muestras 24 -Px 800 -ReusarBase (no re-exporta la base) y python figura_vN.py --res 0.2.
   Vistas extra para revisar (no hace falta enseñarlas): espalda, tres_cuartos_b.
+  Vista para enseñar los premios (la pidió el usuario): frontal_alta = de frente, algo elevada y girada
+  a la derecha; espalda_alta es la misma por detrás. Primer plano de la placa: placa.
+  Figuras hechas en OpenSCAD (caras planas): añadir -Facetas.
   → salida/previews/<n>_vN_oro_<vista>.png. Las piezas de la base para las fotos salen de premio.scad
   con PARTE = "negro" | "placa" | "texto" (lib/partes_render.scad; no modifica la base).
 
@@ -213,3 +224,43 @@
   alto bajo el cuerpo, fundida k 1,2) la deja en una sola isla; más grande se ve como un charco.
   Comprobar con cortes del campo a z 0,05-1 (ndimage.label: islas y huecos cerrados).
 - --revisar marca "paredes finas" en el borde de la suela junto a z = 0: falso positivo conocido.
+
+### Base v2: placa «The Closet Awards» (texto grabado 0,8 mm para pintar)
+- Cambiar la base = solo lib/base_premio.scad (+ lib/partes_render.scad para las fotos); los premio.scad
+  no se tocan. Se trabajó en un worktree aparte (.claude/worktrees/base-v2) porque la carpeta principal
+  tenía abierta la rama de otra sesión.
+- Grabado más hondo que el relieve de la placa (0,8 > 0,5): hay que restar las letras del bloque negro
+  y de la placa (cuerpo_negro / placa); si solo se resta de la placa, el fondo queda tapado por el bloque.
+- textmetrics() ya viene en OpenSCAD Nightly (sin --enable): mide el ancho real de cada texto. Con
+  spacing, size.x es lo visible y advance incluye el hueco extra tras la última letra: centrar con
+  size/position, no con halign. spacing multiplica TODO el avance: 1,14 encoge el título un 12 %.
+- A escala 1 las letras de 2 mm con remates (Palatino, Georgia, Cambria, Constantia) tienen la mitad del
+  contorno por debajo de 0,4 mm: las palabras pequeñas del logo van en palo seco (Bahnschrift). CLOSET
+  (3,9 mm) aguanta en Palatino Bold engordando el contorno 0,08 (offset) y separando las letras (1,05).
+- Letra muy negrita = huecos de la o, e, a, 8 de < 0,4 mm (se rellenan de resina o de pintura): título en
+  SemiBold Condensed y fecha en Condensed normal. Lo que baja de la línea (g, p, @) y la barra / de la
+  fecha (sube más que los números) necesitan su hueco: se mide con textmetrics (position.y y size.y).
+- herramientas/medir_grabado.py mide el SVG 2D del grabado (OpenSCAD -o x.svg con plano_grabado y
+  plano_placa de lib/partes_render.scad): ancho de los trazos, oro entre letras distintas (puentes) y
+  huecos cerrados, con su posición. Las puntas de la estrella y las esquinas dan anchos ~0,1: no son
+  fallos (mirar el recorte de la imagen antes de tocar nada).
+- render_oro.ps1 tiene una vista "placa" (primer plano de la placa, de frente a la cara inclinada).
+
+### Closet v1 (premio «Closet», 2026 EDITION: armario cerrado con «CLOSET» tallado detrás)
+- Placa distinta al resto: base_premio(titulo = "2026 EDITION", fecha = "") → sin fecha, el texto queda
+  solo y centrado (ya lo hacía la base; no hubo que tocar la disposición).
+- La palabra del logo está en lib/base_premio.scad como palabra_closet_2d(ancho) (CLOSET con la
+  estrella en la O). Al sacarla del logo, la placa salió idéntica: comprobarlo exportando el SVG del
+  grabado antes y después (md5). Ojo: en OpenSCAD, una variable del módulo con el mismo nombre que un
+  parámetro lo pisa sin avisar.
+- La palabra se lee bien por detrás con translate([0, fondo/2 - prof, z]) rotate([90, 0, 180])
+  linear_extrude(...). A 24 mm de ancho pasa medir_grabado igual que en la placa.
+- El usuario eligió la palabra en la espalda del armario (no en una pared detrás ni en letras de pie):
+  de frente, un armario alto la taparía.
+- Mueble en OpenSCAD, no en Python: losas de esquinas redondeadas (hull de capas finas con offset) y
+  cantos redondeados con hull de capas; cornisa en chaflán de 45° y bordes de los paneles hundidos
+  también a 45° → se imprime de pie sin soportes. Puertas en relieve 0,6 mm con junta de 0,8 mm.
+- Fotos de una figura de caras planas: con el sombreado suave normal salen rayas en diagonal (los
+  triángulos largos de las caras planas llegan a los cantos redondeados). render_oro.ps1 -Facetas parte
+  las aristas de más de 30° y pondera las normales por área (modificador Weighted Normal).
+- Medidas: armario 30,8 × 16,9 × 52; premio 70 × 40 × 78,8 a escala 1. Genus 0.

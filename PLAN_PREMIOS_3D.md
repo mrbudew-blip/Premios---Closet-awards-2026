@@ -55,7 +55,7 @@ Closet_Awards/
 **Cómo funciona el componente** (para que lo entiendas; no tienes que escribirlo):
 
 ```
-base_premio(titulo="Mejor Persona", fecha="28 / 12 / 2026", escala=1) {
+base_premio(titulo="Mejor Persona", fecha="28/12/2026", escala=1) {
     figura();     // se coloca sola sobre la cara superior, centrada
 }
 ```
@@ -77,6 +77,8 @@ base_premio(titulo="Mejor Persona", fecha="28 / 12 / 2026", escala=1) {
 3. Se prueba con tres títulos (corto, medio y largo). **Consejo:** en la placa caben ~20 caracteres por línea y 2 líneas como máximo con letra legible; un título largo como "El que siempre se duerme en las llamadas" conviene abreviarlo en la placa ("Siempre dormido") y dejar la versión larga para la presentación.
 4. Se exporta la base sola a STL y la abres en tu laminador para ver tamaño y aspecto.
 5. Claude anota en `CLAUDE.md` la **zona libre** de la cara superior: **50 × 22 mm** a escala 1 (ya anotada).
+
+**Base v2 (diciembre 2026):** la placa pasa al formato «The Closet Awards» (logo THE / CLOSET / AWARDS, raya vertical, título y fecha), con todo grabado 0,8 mm hacia dentro para pintarlo. Referencia: `lib/ref/placa_closet_awards.webp`; detalles en `CLAUDE.md`.
 
 **Hecho cuando:** la base se parece a la foto, los 3 títulos se leen bien y el STL se abre sin problemas en tu laminador.
 
@@ -148,7 +150,7 @@ base_premio(titulo="Mejor Persona", fecha="28 / 12 / 2026", escala=1) {
 - Antes de enseñar un resultado: generar 4 vistas PNG (frontal, lateral, 3/4, superior) en
   salida/previews/ y revisarlas. Seguir el proceso de 11 pasos de PLAN_PREMIOS_3D.md.
 - Al cerrar una figura: apuntarla en figuras/INDICE.md y añadir aquí las lecciones aprendidas.
-- Fecha por defecto en la placa: 28 / 12 / 2026.
+- Fecha por defecto en la placa: 28/12/2026.
 
 ## Lecciones aprendidas
 (se va rellenando figura a figura)
