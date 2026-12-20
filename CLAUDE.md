@@ -192,3 +192,24 @@
   las esquinas por debajo; el canto de atrás se hunde en el pecho. Nada queda en el aire.
 - Fondo máximo 22 mm: el libro sobresale por delante; ajustar fondo de la cabeza y posición del
   libro, y centrar en Y con un desplazamiento (Y_AJUSTE) antes de exportar.
+
+### Correa del año v1 (cachorro chibi con correa; excepción: chibi y con cara, como el búho)
+- Correa de cinta pegada al cuerpo: puntos de control -> tramos rectos (np.interp) cada 0,05 mm ->
+  gaussiana -> proyección sobre la piel (smin del cuerpo con el suelo, k 3) -> varias vueltas de
+  "suavizar + sacar fuera solo los puntos que quedan dentro". Con CubicSpline la curva se pasaba de
+  largo y hacía un bucle de radio 0,2-0,5 mm en el rincón muslo-suelo: el borde salía moteado y a
+  resolución 0,1 aparecían cientos de trozos sueltos. Comprobar el radio de giro mínimo (>= 1,5 mm).
+- Sección de la cinta = rectángulo redondeado barrido con el marco (tangente, normal de la piel), con
+  la muestra más cercana (cKDTree). La unión de "rebanadas" (k vecinos) fue peor: más trozos cuanto
+  más fina la malla. La cinta se hunde 2,5 mm en la piel: lo que se ve son 1,8 mm, pero la pieza
+  tiene 4,3 de canto y no queda nada en el aire.
+- Asa: lazo plano sobre la base, en dos tramos que se solapan 3 mm fundidos (smin 0,8); el final
+  vuelve y se esconde dentro de la propia correa. Un tramo que se cruza consigo mismo da rendijas.
+  Agujero del asa >= 7 × 4 mm (si es pequeño, la superior lo lee como una llave o una arandela).
+- Collar: banda (plano inclinado ± 1,4 mm) recortada también en radio; si no, por detrás rellena el
+  surco de la nuca y en la lateral parece una repisa.
+- Huella sobre la base: patas, caderas, cola y correa tocaban la base como 5 islas unidas solo por
+  arriba, con rendijas de < 1 mm entre el perro y la base. Una "suela" baja (elipsoide de 1 mm de
+  alto bajo el cuerpo, fundida k 1,2) la deja en una sola isla; más grande se ve como un charco.
+  Comprobar con cortes del campo a z 0,05-1 (ndimage.label: islas y huecos cerrados).
+- --revisar marca "paredes finas" en el borde de la suela junto a z = 0: falso positivo conocido.
