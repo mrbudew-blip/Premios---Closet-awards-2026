@@ -80,7 +80,10 @@ bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-8)
 bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().z <= tope + 1e-5], context="FACES")
 bm.to_mesh(figura.data)
 bm.free()
-for poly in figura.data.polygons:
+if not figura.data.vertices:          # premio sin figura (p. ej. Desaparecido): solo la base
+    bpy.data.objects.remove(figura)
+    figura = None
+for poly in (figura.data.polygons if figura else []):
     poly.use_smooth = True
 for ob in (negro, placa, texto, figura):
     if ob:
@@ -233,7 +236,7 @@ def encuadrar(direccion, objetivo, puntos, margen=0.90):
 
 
 os.makedirs(a.salida, exist_ok=True)
-fig_pts = [v.co.copy() for v in figura.data.vertices]
+fig_pts = [v.co.copy() for v in figura.data.vertices] if figura else pts
 # para encuadrar basta con la envolvente: 8 esquinas de la caja de todo el premio
 pts = [Vector((x, y, z)) for x in (lo.x, hi.x) for y in (lo.y, hi.y) for z in (lo.z, hi.z)]
 for vista in [v.strip() for v in a.vistas.split(",") if v.strip()]:

@@ -167,3 +167,30 @@
 - De la v1 (cara realista), por si vuelve a hacer falta: los surcos no deben empezar pegados a otro
   rasgo (entre dos surcos casi juntos queda una aleta fina); un labio de abajo sin carne debajo queda
   como reborde fino; para localizar rendijas, revisar solo una caja y sacar un corte de texto.
+
+### Lote: Dormid@ en llamada (v4), Deja en visto, Desaparecid@ y Siempre tarde (v1)
+- lib/escultura.py se salta las piezas "lejanas" por franjas usando la z del MUNDO (cono_redondo,
+  elipsoide, huso). Si se llaman con coordenadas locales (cabeza girada, móvil inclinado, reloj
+  ladeado), desaparecen trozos en algunas franjas: campanas flotando, nariz cortada. En esas figuras,
+  poner esc._SLAB a (-1e4, 1e4) al principio de campo() (sin recorte; algo más lento).
+- Siluetas 2D hechas con máscara + EDT: en bordes casi rectos, difuminar el sdf solo 1 celda deja
+  escalones que el oro pulido enseña como rayas. Difuminar 4 celdas (0,2 mm) los quita.
+- Relieves sobre una cara (ticks, marcas, agujas): limitarlos a la zona de delante de la cara
+  (max(d, -n - 1)); si no, el relieve sigue hacia atrás como un prisma sin fin.
+- Túneles inesperados (genus > 0) en escenas: piezas que se tocan en dos sitios (cabeza que roza
+  un relieve del cabecero, móvil apoyado entre colchón y almohada, cuello sobre la almohada).
+  Rellenar el hueco (sábana bajo el móvil, almohada que sube al cuello) o separar >= 0,6 mm.
+  Para encontrarlos: python herramientas\buscar_tunel.py figura.py pieza1 pieza2 ... (quita piezas
+  de una en una y cuenta los agujeros).
+- --revisar da falsos positivos: "paredes finas" en el borde de pies ensanchados junto a z = 0, y
+  "rendija" en las grietas grabadas a propósito.
+- Escenas pequeñas (cama a escala 1): la cabeza mide ~7 mm; girar la cara hacia el público (~50°)
+  para que se lea de frente, y subir la manta hasta los hombros (sin brazos, los hombros sueltos
+  parecen muñones).
+- Premio sin figura (Desaparecido): figura() vacío; el STL sale idéntico byte a byte a la base sola
+  (comprobado con md5 contra base_premio() sin hijos).
+- Dormid@ en llamada: el usuario probó la cama de pie (v2) y en diagonal, sin cabeceros y con patas
+  (v3), y volvió a la cama tumbada de la v1. Aprobada la v4 = v1 sin cara. Una escena larga girada en
+  diagonal no cabe en la zona libre (50 × 22): obliga a reducirla ~50 %; preguntar antes.
+- Una cama (o mesa) sobre patas: el fondo queda en el aire y no se imprime sin soportes; esconder
+  debajo un bloque retirado de los bordes y en sombra.
