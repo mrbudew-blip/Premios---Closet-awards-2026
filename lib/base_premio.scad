@@ -9,7 +9,8 @@
 //
 //  - titulo: texto (si no cabe en una línea con letra grande, se parte solo en dos)
 //            o lista de 2 textos para elegir el corte: ["Siempre", "dormido"]
-//  - fecha:  los espacios se quitan ("28 / 12 / 2026" sale como 28/12/2026)
+//  - fecha:  los espacios se quitan ("28 / 12 / 2026" sale como 28/12/2026).
+//            fecha = "" deja solo el título, centrado (premio «Closet»: "2026 EDITION").
 //  - escala: se aplica a TODO (base + texto + figura). Las figuras se diseñan a escala 1.
 //  - La figura se hunde EMBED mm en la base para que salga UN solo sólido.
 //  - El frente de la base (placa) mira hacia -Y (vista "frontal" de OpenSCAD).
@@ -161,25 +162,25 @@ module estrella_2d(r, p = ESTRELLA_FORMA, n = 96) {
         [r * sign(c) * pow(abs(c), p), r * sign(s) * pow(abs(s), p)]]);
 }
 
-// --- Logo centrado en x = 0, con el centro vertical en z = 0 ---
-// Devuelve [alto, ancho] del logo para colocar el resto
-function logo_cap_closet() =
+// --- Palabra «CLOSET» del logo (la O es un aro con la estrella dentro) ---
+// Centrada en x = 0, con las mayúsculas centradas en z = 0, y del ancho que se pida.
+// Pública: la usa también la figura del premio «Closet» (tallada en la espalda del armario).
+function logo_cap_closet(ancho = LOGO_ANCHO) =
     let(u = 1,
         cl = _tm("CL", u, LOGO_FUENTE, LOGO_ESP_C), se = _tm("SET", u, LOGO_FUENTE, LOGO_ESP_C),
         d_o = 1.06 * CAP_SERIF * u, lado = LOGO_O_HUECO * u,
-        ancho = cl.advance.x - cl.position.x + lado + d_o + lado + se.size.x)
-    LOGO_ANCHO / ancho * CAP_SERIF;      // altura de las mayúsculas de CLOSET que llena LOGO_ANCHO
+        a1 = cl.advance.x - cl.position.x + lado + d_o + lado + se.size.x)
+    ancho / a1 * CAP_SERIF;              // altura de las mayúsculas de CLOSET que llena ese ancho
 
-module logo_2d() {
-    cap_c = logo_cap_closet();
+module palabra_closet_2d(ancho = LOGO_ANCHO) {
+    cap_c = logo_cap_closet(ancho);
     u     = cap_c / CAP_SERIF;           // tamaño de letra de CLOSET
     cl = _tm("CL", u, LOGO_FUENTE, LOGO_ESP_C);
     se = _tm("SET", u, LOGO_FUENTE, LOGO_ESP_C);
     d_o  = 1.06 * cap_c;                 // la O es un aro algo más alto que las mayúsculas
     lado = LOGO_O_HUECO * u;
-    ancho = cl.advance.x - cl.position.x + lado + d_o + lado + se.size.x;
-    x0 = -ancho / 2 - cl.position.x;     // origen del texto "CL"
-    alto = LOGO_ALTO + cap_c;
+    a_tot = cl.advance.x - cl.position.x + lado + d_o + lado + se.size.x;
+    x0 = -a_tot / 2 - cl.position.x;     // origen del texto "CL"
     z_closet = -cap_c / 2;               // línea base de CLOSET
     // CLOSET
     offset(r = LOGO_GROSOR, $fn = 12) {
@@ -193,6 +194,12 @@ module logo_2d() {
         difference() { circle(d = d_o, $fn = 96); circle(d = d_o - 2 * trazo, $fn = 96); }
         estrella_2d(ESTRELLA * (d_o / 2 - trazo));
     }
+}
+
+// --- Logo completo centrado en x = 0, con el centro vertical en z = 0 ---
+module logo_2d() {
+    cap_c = logo_cap_closet();
+    palabra_closet_2d(LOGO_ANCHO);
     // THE (arriba) y AWARDS (abajo), con rayas a los lados
     for (fila = [["THE", cap_c / 2 + LOGO_HUECO], ["AWARDS", -cap_c / 2 - LOGO_HUECO - LOGO_PEQ]]) {
         s  = LOGO_PEQ / CAP_SANS;

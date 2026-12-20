@@ -74,6 +74,8 @@
   Imprimibilidad: python figura_vN.py --revisar (paredes < 1,2 mm y rendijas < 0,6 mm, a escala 1).
 - figura_vN.scad solo importa el STL dentro de module figura(); premio.scad lo une a la base con
   use <figura_vN.scad>. Si cambias el .py, vuelve a ejecutarlo antes de exportar el premio.
+  Excepción: muebles y objetos de caras planas (el armario de «closet») se hacen directamente en
+  figura_vN.scad, sin .py ni STL de figura (ver lecciones de «Closet»).
 - STL final + comprobación: herramientas\vistas.ps1 -Archivo figuras\<n>\premio.scad -Nombre <n>_vN -Stl
   (STL binario en salida/stl/, 4 vistas OpenSCAD y revisión: piezas sueltas = 1, aristas defectuosas = 0).
   Revisar cualquier STL suelto: python herramientas\revisar_stl.py archivo.stl
@@ -81,6 +83,9 @@
   [-Vistas "frontal,lateral,tres_cuartos,superior,detalle" -Muestras 128 -Px 1200]
   Para probar rápido: -Muestras 24 -Px 800 -ReusarBase (no re-exporta la base) y python figura_vN.py --res 0.2.
   Vistas extra para revisar (no hace falta enseñarlas): espalda, tres_cuartos_b.
+  Vista para enseñar los premios (la pidió el usuario): frontal_alta = de frente, algo elevada y girada
+  a la derecha; espalda_alta es la misma por detrás. Primer plano de la placa: placa.
+  Figuras hechas en OpenSCAD (caras planas): añadir -Facetas.
   → salida/previews/<n>_vN_oro_<vista>.png. Las piezas de la base para las fotos salen de premio.scad
   con PARTE = "negro" | "placa" | "texto" (lib/partes_render.scad; no modifica la base).
 
@@ -240,3 +245,22 @@
   huecos cerrados, con su posición. Las puntas de la estrella y las esquinas dan anchos ~0,1: no son
   fallos (mirar el recorte de la imagen antes de tocar nada).
 - render_oro.ps1 tiene una vista "placa" (primer plano de la placa, de frente a la cara inclinada).
+
+### Closet v1 (premio «Closet», 2026 EDITION: armario cerrado con «CLOSET» tallado detrás)
+- Placa distinta al resto: base_premio(titulo = "2026 EDITION", fecha = "") → sin fecha, el texto queda
+  solo y centrado (ya lo hacía la base; no hubo que tocar la disposición).
+- La palabra del logo está en lib/base_premio.scad como palabra_closet_2d(ancho) (CLOSET con la
+  estrella en la O). Al sacarla del logo, la placa salió idéntica: comprobarlo exportando el SVG del
+  grabado antes y después (md5). Ojo: en OpenSCAD, una variable del módulo con el mismo nombre que un
+  parámetro lo pisa sin avisar.
+- La palabra se lee bien por detrás con translate([0, fondo/2 - prof, z]) rotate([90, 0, 180])
+  linear_extrude(...). A 24 mm de ancho pasa medir_grabado igual que en la placa.
+- El usuario eligió la palabra en la espalda del armario (no en una pared detrás ni en letras de pie):
+  de frente, un armario alto la taparía.
+- Mueble en OpenSCAD, no en Python: losas de esquinas redondeadas (hull de capas finas con offset) y
+  cantos redondeados con hull de capas; cornisa en chaflán de 45° y bordes de los paneles hundidos
+  también a 45° → se imprime de pie sin soportes. Puertas en relieve 0,6 mm con junta de 0,8 mm.
+- Fotos de una figura de caras planas: con el sombreado suave normal salen rayas en diagonal (los
+  triángulos largos de las caras planas llegan a los cantos redondeados). render_oro.ps1 -Facetas parte
+  las aristas de más de 30° y pondera las normales por área (modificador Weighted Normal).
+- Medidas: armario 30,8 × 16,9 × 52; premio 70 × 40 × 78,8 a escala 1. Genus 0.
