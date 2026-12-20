@@ -5,8 +5,11 @@ figura distinta para cada premio. Cada premio sale como un único STL listo para
 (Elegoo Saturn 4 Ultra 16K).
 
 ## ¿Solo quieres imprimir los premios?
-Lee **[MANUAL_DESCARGA.md](MANUAL_DESCARGA.md)**: cómo descargar el repositorio y generar, con un solo
-comando, el STL final de cada premio (en GitHub solo están las figuras sueltas, no los STL completos).
+Los STL finales (premio completo, listos para imprimir) están en
+**[Releases](https://github.com/mrbudew-blip/Premios---Closet-awards-2026/releases/tag/stl-v1)**: baja el
+archivo del premio que quieras. Lee **[MANUAL_DESCARGA.md](MANUAL_DESCARGA.md)** para el paso a paso y, si has
+cambiado algo, cómo generarlos de nuevo con un solo comando. (Los `figura_vN.stl` del repositorio son solo la
+figura, sin base: no se imprimen tal cual.)
 
 ## Dónde está cada cosa
 - `lib/base_premio.scad` — la base común (no se toca desde las figuras).
