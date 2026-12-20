@@ -211,6 +211,7 @@ VISTAS = {  # azimut, elevación (grados)
     "detalle": (20, 10),
     "espalda": (180, 10),           # vistas extra para revisar
     "tres_cuartos_b": (-35, 18),
+    "placa": (0, 8),                # primer plano de la placa (la cara está echada 8° hacia atrás)
 }
 
 
@@ -252,6 +253,12 @@ for vista in [v.strip() for v in a.vistas.split(",") if v.strip()]:
         z_corte = f_hi.z - (f_hi.z - f_lo.z) * 0.42
         caja = [Vector((x, y, z)) for x in (f_lo.x, f_hi.x) for y in (f_lo.y, f_hi.y) for z in (z_corte, f_hi.z)]
         encuadrar(direccion, (caja[0] + caja[-1]) / 2, caja, 0.95)
+    elif vista == "placa" and placa:
+        p_pts = [v.co for v in placa.data.vertices]
+        p_lo = Vector((min(p.x for p in p_pts), min(p.y for p in p_pts), min(p.z for p in p_pts)))
+        p_hi = Vector((max(p.x for p in p_pts), max(p.y for p in p_pts), max(p.z for p in p_pts)))
+        caja = [Vector((x, y, z)) for x in (p_lo.x, p_hi.x) for y in (p_lo.y, p_hi.y) for z in (p_lo.z, p_hi.z)]
+        encuadrar(direccion, (p_lo + p_hi) / 2, caja, 0.97)
     else:
         encuadrar(direccion, centro, pts)
     ruta = os.path.join(a.salida, f"{a.nombre}_oro_{vista}.png")

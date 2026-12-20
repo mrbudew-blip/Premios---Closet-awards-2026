@@ -4,7 +4,9 @@
 - Impresora: Elegoo Saturn 4 Ultra 16K — plato ≈ 211.68 x 118.37 mm, altura máx 220 mm.
 - La base y el montaje del premio se hacen en OpenSCAD (.scad); las figuras se esculpen en Python
   y llegan a OpenSCAD como STL (ver "Cómo se hace una figura"). Unidades: mm. Salida: STL en salida/stl/.
-- Foto de referencia de la base: lib/ref/base_foto.webp (placa dorada inclinada, texto negro serif).
+- Foto de referencia de la base: lib/ref/base_foto.webp (forma: placa dorada inclinada) y formato de la
+  placa (v2, pedido por el usuario): lib/ref/placa_closet_awards.webp → logo THE / CLOSET / AWARDS a la
+  izquierda, raya vertical y, a la derecha, el título del premio y la fecha.
 - La base vive en lib/base_premio.scad:  base_premio(titulo, fecha, escala) { figura(); }
   NUNCA reescribir la base dentro de una figura; si hay que cambiarla, se cambia en lib/.
 - Cada figura va en figuras/<nombre>/ con module figura(): pies en z=0, centrada en XY y
@@ -13,9 +15,13 @@
 - Las figuras SIEMPRE se diseñan a escala 1. El parámetro `escala` de base_premio() escala todo
   (base + texto + figura) de forma uniforme al exportar (p. ej. 1.4 para el MVP).
 - base_premio() hunde la figura 0.2 mm en la base (EMBED) para que salga un único sólido.
-- Título de la placa: texto o lista de 1-2 textos. ~20 caracteres por línea como máximo; si las
-  letras salen < 3.5 mm la base avisa con un ECHO "AVISO". Texto grabado en Liberation Serif Bold
-  (título y fecha; la fecha en negrita también para que los trazos finos aguanten en resina).
+- Título de la placa: un texto; la base lo ajusta solo al hueco (mide el ancho real con textmetrics) y,
+  si en una línea las mayúsculas quedarían < 3,5 mm, lo parte en dos (o se le da la lista de 2 líneas).
+  Con ~14 caracteres sale en una línea de 3,7-5 mm. Si sale < 3,4 mm la base avisa con un ECHO "AVISO".
+  TODO el contenido de la placa va grabado hacia dentro 0,8 mm (hendiduras para pintar): CLOSET en
+  Palatino Linotype Bold, THE/AWARDS en Bahnschrift SemiBold, título en Bahnschrift SemiBold Condensed
+  y fecha en Bahnschrift Condensed (fuentes de Windows). La v1 de la base llevaba solo título y fecha en Liberation Serif Bold,
+  grabados 0,4 mm.
 - Ejecutar OpenSCAD por línea de comandos: "C:\Program Files\OpenSCAD (Nightly)\openscad.com"
   -o salida.stl|salida.png [--imgsize=1400,900 --camera=ojoX,ojoY,ojoZ,centroX,centroY,centroZ
   --projection=p --colorscheme=Tomorrow] archivo.scad
@@ -30,7 +36,7 @@
   salida/previews/ y revisarlas; al usuario se le enseñan las fotos en oro (render_oro.ps1).
   Seguir el proceso de 11 pasos de PLAN_PREMIOS_3D.md.
 - Al cerrar una figura: apuntarla en figuras/INDICE.md y añadir aquí las lecciones aprendidas.
-- Fecha por defecto en la placa: 28 / 12 / 2026.
+- Fecha por defecto en la placa: 28/12/2026 (la base quita los espacios: "28 / 12 / 2026" sale igual).
 - Git: repositorio en https://github.com/mrbudew-blip/Premios---Closet-awards-2026 (rama main).
   Solo se sube lo que el usuario da por bueno: cada figura o cambio se trabaja en una rama
   (p. ej. figura/<premio>-vN), y cuando el usuario lo aprueba se hace commit, se une a main y se sube.
@@ -213,3 +219,24 @@
   alto bajo el cuerpo, fundida k 1,2) la deja en una sola isla; más grande se ve como un charco.
   Comprobar con cortes del campo a z 0,05-1 (ndimage.label: islas y huecos cerrados).
 - --revisar marca "paredes finas" en el borde de la suela junto a z = 0: falso positivo conocido.
+
+### Base v2: placa «The Closet Awards» (texto grabado 0,8 mm para pintar)
+- Cambiar la base = solo lib/base_premio.scad (+ lib/partes_render.scad para las fotos); los premio.scad
+  no se tocan. Se trabajó en un worktree aparte (.claude/worktrees/base-v2) porque la carpeta principal
+  tenía abierta la rama de otra sesión.
+- Grabado más hondo que el relieve de la placa (0,8 > 0,5): hay que restar las letras del bloque negro
+  y de la placa (cuerpo_negro / placa); si solo se resta de la placa, el fondo queda tapado por el bloque.
+- textmetrics() ya viene en OpenSCAD Nightly (sin --enable): mide el ancho real de cada texto. Con
+  spacing, size.x es lo visible y advance incluye el hueco extra tras la última letra: centrar con
+  size/position, no con halign. spacing multiplica TODO el avance: 1,14 encoge el título un 12 %.
+- A escala 1 las letras de 2 mm con remates (Palatino, Georgia, Cambria, Constantia) tienen la mitad del
+  contorno por debajo de 0,4 mm: las palabras pequeñas del logo van en palo seco (Bahnschrift). CLOSET
+  (3,9 mm) aguanta en Palatino Bold engordando el contorno 0,08 (offset) y separando las letras (1,05).
+- Letra muy negrita = huecos de la o, e, a, 8 de < 0,4 mm (se rellenan de resina o de pintura): título en
+  SemiBold Condensed y fecha en Condensed normal. Lo que baja de la línea (g, p, @) y la barra / de la
+  fecha (sube más que los números) necesitan su hueco: se mide con textmetrics (position.y y size.y).
+- herramientas/medir_grabado.py mide el SVG 2D del grabado (OpenSCAD -o x.svg con plano_grabado y
+  plano_placa de lib/partes_render.scad): ancho de los trazos, oro entre letras distintas (puentes) y
+  huecos cerrados, con su posición. Las puntas de la estrella y las esquinas dan anchos ~0,1: no son
+  fallos (mirar el recorte de la imagen antes de tocar nada).
+- render_oro.ps1 tiene una vista "placa" (primer plano de la placa, de frente a la cara inclinada).
