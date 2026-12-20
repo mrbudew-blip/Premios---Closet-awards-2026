@@ -22,6 +22,8 @@ ap.add_argument("--nombre", required=True)
 ap.add_argument("--vistas", default="frontal,lateral,tres_cuartos,superior")
 ap.add_argument("--muestras", type=int, default=96)
 ap.add_argument("--px", type=int, default=1200)
+ap.add_argument("--facetas", action="store_true",
+                help="figura de caras planas y aristas vivas (muebles, objetos hechos en OpenSCAD)")
 a = ap.parse_args(argv)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -85,6 +87,16 @@ if not figura.data.vertices:          # premio sin figura (p. ej. Desaparecido):
     figura = None
 for poly in (figura.data.polygons if figura else []):
     poly.use_smooth = True
+if figura and a.facetas:
+    # Figuras de caras planas (OpenSCAD): sus caras grandes están hechas de triángulos largos que
+    # llegan hasta los cantos redondeados; con el sombreado suave normal salen rayas en diagonal.
+    # Se parten las aristas de más de 30° y las normales se ponderan por el área de las caras,
+    # así las caras planas se ven planas y los cantos redondeados siguen suaves.
+    figura.data.set_sharp_from_angle(angle=math.radians(30))
+    mod = figura.modifiers.new("normales", "WEIGHTED_NORMAL")
+    mod.mode = "FACE_AREA"
+    mod.weight = 100
+    mod.keep_sharp = True
 for ob in (negro, placa, texto, figura):
     if ob:
         zs = [(ob.matrix_world @ v.co).z for v in ob.data.vertices]
@@ -205,12 +217,15 @@ for look in ("AgX - Punchy", "Punchy", "AgX - Medium High Contrast"):
 
 VISTAS = {  # azimut, elevación (grados)
     "frontal": (0, 6),
+    "frontal_alta": (18, 18),        # frontal, pero algo elevada y girada hacia la derecha
     "lateral": (90, 6),
     "tres_cuartos": (35, 18),
     "superior": (0, 85),
     "detalle": (20, 10),
     "espalda": (180, 10),           # vistas extra para revisar
+    "espalda_alta": (198, 18),      # espalda, algo elevada y girada (como frontal_alta, por detrás)
     "tres_cuartos_b": (-35, 18),
+    "placa": (0, 8),                # primer plano de la placa (la cara está echada 8° hacia atrás)
 }
 
 
@@ -252,6 +267,12 @@ for vista in [v.strip() for v in a.vistas.split(",") if v.strip()]:
         z_corte = f_hi.z - (f_hi.z - f_lo.z) * 0.42
         caja = [Vector((x, y, z)) for x in (f_lo.x, f_hi.x) for y in (f_lo.y, f_hi.y) for z in (z_corte, f_hi.z)]
         encuadrar(direccion, (caja[0] + caja[-1]) / 2, caja, 0.95)
+    elif vista == "placa" and placa:
+        p_pts = [v.co for v in placa.data.vertices]
+        p_lo = Vector((min(p.x for p in p_pts), min(p.y for p in p_pts), min(p.z for p in p_pts)))
+        p_hi = Vector((max(p.x for p in p_pts), max(p.y for p in p_pts), max(p.z for p in p_pts)))
+        caja = [Vector((x, y, z)) for x in (p_lo.x, p_hi.x) for y in (p_lo.y, p_hi.y) for z in (p_lo.z, p_hi.z)]
+        encuadrar(direccion, (p_lo + p_hi) / 2, caja, 0.97)
     else:
         encuadrar(direccion, centro, pts)
     ruta = os.path.join(a.salida, f"{a.nombre}_oro_{vista}.png")

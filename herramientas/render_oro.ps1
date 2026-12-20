@@ -9,7 +9,8 @@ param(
     [string]$Vistas = "frontal,lateral,tres_cuartos,superior",
     [int]$Muestras = 96,
     [int]$Px = 1200,
-    [switch]$ReusarBase      # no vuelve a exportar las piezas de la base si ya existen (pruebas rápidas)
+    [switch]$ReusarBase,     # no vuelve a exportar las piezas de la base si ya existen (pruebas rápidas)
+    [switch]$Facetas         # figura de caras planas hecha en OpenSCAD (p. ej. el armario de «closet»)
 )
 $ErrorActionPreference = 'Continue'
 $raiz = Split-Path $PSScriptRoot -Parent
@@ -31,5 +32,5 @@ foreach ($parte in 'todo', 'negro', 'placa', 'texto') {
 
 & $blender -b --factory-startup -P "$PSScriptRoot\render_oro.py" -- `
     --dir $tmp --salida (Join-Path $raiz 'salida\previews') --nombre $Nombre `
-    --vistas $Vistas --muestras $Muestras --px $Px 2>&1 |
+    --vistas $Vistas --muestras $Muestras --px $Px $(if ($Facetas) { '--facetas' }) 2>&1 |
     ForEach-Object { "$_" } | Where-Object { $_ -match '^(Foto|Info) |Error|Traceback|line \d+' }
