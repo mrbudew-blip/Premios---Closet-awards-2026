@@ -26,4 +26,5 @@ figura distinta para cada premio. Cada premio sale como un único STL listo para
 | Deja en visto | `figuras/deja_en_visto/figura_v1.stl` (solo la figura) | aprobado |
 | Desaparecid@ | sin figura: solo la base (`figuras/desaparecido/premio.scad`) | aprobado |
 | Siempre tarde | `figuras/siempre_tarde/figura_v1.stl` (solo la figura) | aprobado |
+| Boca suelta | `figuras/boca_suelta/figura_v1.stl` (solo la figura) | aprobado |
 

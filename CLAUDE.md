@@ -194,3 +194,14 @@
   diagonal no cabe en la zona libre (50 × 22): obliga a reducirla ~50 %; preguntar antes.
 - Una cama (o mesa) sobre patas: el fondo queda en el aire y no se imprime sin soportes; esconder
   debajo un bloque retirado de los bordes y en sombra.
+
+### Boca suelta v1 (burbuja de cómic con grawlix # @ * !)
+- Hecha sobre la burbuja de «Deja en visto» (silueta 2D inflada + pico que baja a la base como pie).
+  El usuario pidió bultos del contorno poco marcados: LOBULO_HONDO 0,02 (0,05 le parecía mucho).
+  Puntas romas en el contorno (grito de cómic) se probaron y parecían una patata derretida.
+- Símbolos dibujados con trazos (polilíneas con grosor variable), no con tipografía; se unen en una
+  máscara, cierre de 0,45 mm (sin rendijas en V entre brazos) y distancia con EDT + difuminado.
+- En el oro pulido, un trazo de cara plana refleja oscuro en el centro y parece hueco o un contorno
+  doble: lomo casi de tubo (hombro ~ medio grosor), trazo >= 2,5-2,8 mm y relieve ~2,2 mm.
+- Antes de esculpir, dibujar el plano 2D (--plano) y medir huecos entre símbolos (>= 1,5 mm) y
+  distancia al borde: ahorra iteraciones de malla y fotos.
