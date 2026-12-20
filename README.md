@@ -21,4 +21,5 @@ figura distinta para cada premio. Cada premio sale como un único STL listo para
 |---|---|---|
 | MVP del Año | `figuras/mvp/figura_v5.stl` (solo la figura) | aprobado |
 | El más suertudo | `figuras/suertudo/figura_v1.stl` (solo la figura) | aprobado |
+| El más gracioso | `figuras/gracioso/figura_v2.stl` (solo la figura) | pendiente de aprobación |
 

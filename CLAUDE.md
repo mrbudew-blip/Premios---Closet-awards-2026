@@ -144,3 +144,26 @@
 - Genus esperado del premio del trébol: 0. Medidas: 70 × 40 × 80,9 mm a escala 1.
 - Blender: la cámara recorta lo que está a < 10 cm (clip_start por defecto); render_oro.py usa 1 mm
   para que los primeros planos (detalle) no salgan cortados.
+
+### El más gracioso v2 (emoji riendo con lágrimas; excepción: sí lleva cara)
+- La v1 (cabeza realista riendo) NO gustó: el usuario quiere el emoji de llorar de risa, con una
+  imagen de referencia, en un disco grueso de pie (no una bola) y todo en oro. La v1 se borró.
+- Disco: canto redondeado (caja 2D redondeada girada en torno al eje de delante a atrás) + abombado
+  por delante y por detrás (medio elipsoide fundido, k 5). 46 mm de diámetro, 12 mm de canto, echado
+  5° hacia atrás, el borde de abajo hundido 2 mm en z = 0 y un ensanche hacia los lados que lo planta.
+- Rasgos de una imagen plana: medir los puntos sobre la imagen en fracciones del radio (u, v) y
+  dibujarlos con Bézier; se colocan sobre la piel con una tabla de la altura de la cara YF(x, z).
+  Relieve de un trazo = tubo en el espacio (distancia en el plano de la cara, altura sobre YF).
+- Lágrimas del emoji: cono redondo (punta fina bajo el rabillo, gota grande), algo aplastado de
+  delante a atrás y fundido con k pequeño (0,9) para que se lea la silueta de gota. La gota tiene que
+  ir sobre la cara: en el canto del disco parece un bulto. Dejar hueco claro con la comisura.
+- Boca: contorno 2D redondeado (_redondear: reparto por longitud + gaussiana circular) para que las
+  comisuras no hagan rendija; hueco con el suelo paralelo a la piel; banda de dientes que llega hasta
+  las comisuras (como en el emoji) y por detrás hasta el fondo, fundida (k 1,2).
+- Cualquier volumen que se calcule en ejes girados (disco, cabeza) necesita desactivar el recorte por
+  franjas de z (esc._SLAB) mientras se evalúa; si no, desaparecen piezas (pasó con las lágrimas).
+- En el oro pulido, un redondeo cóncavo largo puede verse en la foto como una "cremallera" de
+  reflejos. Antes de tocar nada, comparar la malla con el campo en esa línea (perfil por rayos).
+- De la v1 (cara realista), por si vuelve a hacer falta: los surcos no deben empezar pegados a otro
+  rasgo (entre dos surcos casi juntos queda una aleta fina); un labio de abajo sin carne debajo queda
+  como reborde fino; para localizar rendijas, revisar solo una caja y sacar un corte de texto.
