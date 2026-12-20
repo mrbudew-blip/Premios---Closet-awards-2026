@@ -21,4 +21,8 @@ figura distinta para cada premio. Cada premio sale como un único STL listo para
 |---|---|---|
 | MVP del Año | `figuras/mvp/figura_v5.stl` (solo la figura) | aprobado |
 | El más suertudo | `figuras/suertudo/figura_v1.stl` (solo la figura) | aprobado |
+| Dormid@ en llamada | `figuras/dormilon/figura_v4.stl` (solo la figura) | aprobado |
+| Deja en visto | `figuras/deja_en_visto/figura_v1.stl` (solo la figura) | aprobado |
+| Desaparecid@ | sin figura: solo la base (`figuras/desaparecido/premio.scad`) | aprobado |
+| Siempre tarde | `figuras/siempre_tarde/figura_v1.stl` (solo la figura) | aprobado |
 
