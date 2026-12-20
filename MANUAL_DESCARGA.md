@@ -2,19 +2,35 @@
 
 Este manual sirve **igual para todos los premios** (MVP, Más suertud@, Más gracios@, Dormid@ en llamada,
 Deja en visto, Desaparecid@, Siempre tarde, Más sabi@, Boca suelta, Correa del año y Closet). No hace falta
-saber de modelado 3D: son unos pocos pasos de copiar y pegar.
+saber de modelado 3D.
 
 ## Lo primero que hay que saber
 
-- **En GitHub no hay STL listos para imprimir.** Los archivos `figura_vN.stl` que ves dentro de
-  `figuras/<premio>/` son **solo la figura**, sin base ni placa: **no los imprimas tal cual**.
+- **Hay dos caminos.** Si solo quieres imprimir, usa la **Opción A** (descargar los STL ya hechos, 2 minutos,
+  sin instalar nada). La **Opción B** (generarlos tú con OpenSCAD) solo hace falta si has cambiado algo del
+  proyecto.
+- **No imprimas los archivos `figura_vN.stl`** que ves dentro de `figuras/<premio>/`: son **solo la figura**,
+  sin base ni placa.
 - El STL de impresión de cada premio es el **premio completo** (base negra + placa con el texto grabado +
-  figura, todo en una sola pieza). Pesa entre 35 y 55 MB (unos 1 MB el de Closet y el de Desaparecid@), por
-  eso no se guarda en GitHub: se **genera en tu ordenador** en un par de minutos con los pasos de abajo.
+  figura, todo en una sola pieza). Pesa entre 33 y 55 MB (unos 1 MB el de Closet y el de Desaparecid@), por
+  eso está en la sección **Releases** de GitHub y no dentro del código.
 - Cada STL sale **de pie** (la base plana apoyada en el plato), **sin soportes ni inclinación** y como **una
   sola pieza**.
 
-## Qué necesitas (todo gratis)
+## Opción A — Descargar los STL ya hechos (la más fácil)
+
+1. Abre la página de descargas: https://github.com/mrbudew-blip/Premios---Closet-awards-2026/releases/tag/stl-v1
+   (o, en el repositorio, pulsa **Releases** en la columna de la derecha → **STL finales de los premios**).
+2. Baja hasta la sección **Assets** y pulsa el nombre de cada premio que quieras (por ejemplo
+   `premio_mvp.stl`). Se descarga solo ese archivo. Tienes la tabla de qué archivo es cada premio en el
+   **Paso 3**, más abajo.
+3. Ve directamente al **Paso 4 — Imprimir**.
+
+Estos STL están generados desde la versión actual del repositorio y revisados: una sola pieza y sin defectos.
+
+## Opción B — Generar los STL tú mismo
+
+### Qué necesitas (todo gratis)
 
 | Programa | Para qué | Dónde conseguirlo |
 |---|---|---|
@@ -28,7 +44,7 @@ saber de modelado 3D: son unos pocos pasos de copiar y pegar.
 > letra y el grabado podría quedar demasiado fino para imprimir. Si no tienes Windows, pídele a quien mantiene
 > el repositorio que te pase los STL ya hechos.
 
-## Paso 1 — Descargar el repositorio
+### Paso 1 — Descargar el repositorio
 
 1. Abre https://github.com/mrbudew-blip/Premios---Closet-awards-2026
 2. Pulsa el botón verde **`< > Code`** y elige **`Download ZIP`**.
@@ -37,7 +53,7 @@ saber de modelado 3D: son unos pocos pasos de copiar y pegar.
 
 (Si usas Git, vale también `git clone https://github.com/mrbudew-blip/Premios---Closet-awards-2026.git`.)
 
-## Paso 2 — Generar los STL
+### Paso 2 — Generar los STL
 
 1. Abre la carpeta extraída. Dentro verás `README.md`, `lib`, `figuras`, `herramientas`…
 2. Haz clic en la barra de direcciones del explorador (arriba), escribe `powershell` y pulsa **Enter**.
@@ -58,9 +74,9 @@ Si solo quieres **algunos** premios, añade `-Solo` con los nombres de carpeta s
 powershell -NoProfile -ExecutionPolicy Bypass -File herramientas\exportar_todos.ps1 -Solo mvp,correa
 ```
 
-## Paso 3 — Qué archivo es cada premio
+## Paso 3 — Qué archivo es cada premio (vale para A y B)
 
-Los STL salen como `salida\stl\premio_<carpeta>.stl`:
+Se llaman `premio_<carpeta>.stl` (en la Opción B salen en `salida\stl\`):
 
 | Premio | Archivo | Escala |
 |---|---|---|
@@ -78,7 +94,7 @@ Los STL salen como `salida\stl\premio_<carpeta>.stl`:
 
 Las medidas exactas de cada uno están en `figuras/INDICE.md`.
 
-## Paso 4 — Imprimir
+## Paso 4 — Imprimir (vale para A y B)
 
 1. Abre el STL en el laminador **sin escalarlo ni girarlo**: ya viene a tamaño real, en milímetros y de pie.
 2. Comprueba que cabe en tu plato. Impresora de referencia: **Elegoo Saturn 4 Ultra 16K** (plato
@@ -88,7 +104,7 @@ Las medidas exactas de cada uno están en `figuras/INDICE.md`.
 4. Imprime en resina del color que prefieras. El texto de la placa y el logo van **grabados 0,8 mm hacia
    dentro** (en hueco), para poder pintarlos con pincel fino.
 
-## Si algo falla
+## Si algo falla (Opción B)
 
 | Síntoma | Qué hacer |
 |---|---|
