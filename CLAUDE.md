@@ -171,3 +171,24 @@
   diagonal no cabe en la zona libre (50 × 22): obliga a reducirla ~50 %; preguntar antes.
 - Una cama (o mesa) sobre patas: el fondo queda en el aire y no se imprime sin soportes; esconder
   debajo un bloque retirado de los bordes y en sombra.
+
+### El más sabio v1 (búho leyendo un libro; excepción: lleva ojos y pico)
+- Alas que no parecen piezas pegadas: no se suman como volúmenes, sino que "engordan" el cuerpo
+  (d = cuerpo - alas): silueta del ala medida sobre el costado (ángulo alrededor del eje × radio) y
+  un grosor que se desvanece en el borde (suave(-sd/2)) y bajo la cabeza (rampa en z).
+- Ojos: un surco de iris en anillo + el borde del ojo abombado se leen como unas gafas. Mejor ojo
+  de escultura clásica: iris en cuenco poco hondo y pupila taladrada, algo bajados (mira al libro),
+  y discos de la cara anchos y suaves (k 1,6), no ceñidos al ojo.
+- Plumas del pecho: arcos largos de lado a lado parecen costillas; mejor 7 escamas pequeñas en
+  tresbolillo, en media caña (sqrt(d² + piel²) - r) que se estrecha hacia las puntas.
+- Surcos grabados (texto, cantos de hojas, iris): acotarlos por TODOS los lados. Sin tope siguen
+  más allá de la pieza y cortan el pecho, las alas o el interior de la cabeza (túneles; el anillo del
+  iris seguía por dentro de la cabeza). Si los surcos de dos caras se tocan bajo una esquina, la
+  esquina queda de puente (túnel); si un surco pasa a < 1 mm de otra pieza, la unión suave hace de
+  puente. Para encontrarlos: variantes del .py quitando grupos de surcos (fuente con reemplazos).
+- Un genus a --res 0,25 puede ser falso (surcos de ~2 celdas) y uno a 0,1 puede no verse a 0,15:
+  comprobar siempre el STL final.
+- Libro en las manos imprimible: la barriga sube a recibir el lomo y las puntas de las alas sujetan
+  las esquinas por debajo; el canto de atrás se hunde en el pecho. Nada queda en el aire.
+- Fondo máximo 22 mm: el libro sobresale por delante; ajustar fondo de la cabeza y posición del
+  libro, y centrar en Y con un desplazamiento (Y_AJUSTE) antes de exportar.
