@@ -9,5 +9,10 @@ __pycache__/
 Thumbs.db
 desktop.ini
 
+# STL del premio completo (pesan mucho y se regeneran con premio.scad): en GitHub solo van
+# la figura (figuras/<premio>/figura_vN.stl) y la base
+salida/stl/*
+!salida/stl/base_sola_prueba.stl
+
 # Ajustes locales de Claude Code
 .claude/settings.local.json
