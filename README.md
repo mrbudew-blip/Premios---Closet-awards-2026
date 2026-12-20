@@ -1,4 +1,4 @@
-# Closet Awards 2026 — premios impresos en resina
+﻿# Closet Awards 2026 — premios impresos en resina
 
 Estatuillas de oro para los Closet Awards: una base común (bloque negro con placa dorada) y una
 figura distinta para cada premio. Cada premio sale como un único STL listo para imprimir
@@ -10,7 +10,7 @@ figura distinta para cada premio. Cada premio sale como un único STL listo para
   - `figura_vN.py` esculpe la figura y genera `figura_vN.stl`.
   - `figura_vN.scad` la carga y `premio.scad` la une a la base.
 - `figuras/INDICE.md` — lista de premios, medidas y versión final.
-- `salida/stl/` — los STL finales para imprimir (p. ej. `mvp_v5.stl`).
+- `salida/stl/` — `base_sola_prueba.stl`: la base sola (el componente común está en `lib/base_premio.scad`).
 - `salida/previews/` — fotos y vistas de cada versión.
 - `herramientas/` — scripts para exportar, revisar el STL y hacer las fotos en oro.
 - `CLAUDE.md` — normas del proyecto y estilo de las figuras.
@@ -18,4 +18,5 @@ figura distinta para cada premio. Cada premio sale como un único STL listo para
 ## Premios
 | Premio | STL | Estado |
 |---|---|---|
-| MVP del Año | `salida/stl/mvp_v5.stl` | aprobado |
+| MVP del Año | `figuras/mvp/figura_v5.stl` (solo la figura) | aprobado |
+
