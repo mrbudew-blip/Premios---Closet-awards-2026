@@ -1,0 +1,5 @@
+# Índice de figuras
+
+| Carpeta | Título en la placa | Escala | Medidas finales (mm) | Versión final | Estado |
+|---|---|---|---|---|---|
+| mvp | MVP del Año | 1.4 | 98 × 56 × 183,5 (premio completo; figura 146 mm con la copa) | figura_v5 (.py → .stl → .scad) · STL: salida/stl/mvp_v5.stl | **aprobado** (v5: campeón con la copa alzada, oro liso y sin cara; la v4, pose de Oscar, la rechazó) |

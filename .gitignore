@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# Copias de seguridad y temporales de OpenSCAD / Blender / sistema
+*.bak
+*.blend1
+*~
+Thumbs.db
+desktop.ini
+
+# Ajustes locales de Claude Code
+.claude/settings.local.json
