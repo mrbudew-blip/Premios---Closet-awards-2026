@@ -12,6 +12,7 @@ figura distinta para cada premio. Cada premio sale como un único STL listo para
 - `figuras/INDICE.md` — lista de premios, medidas y versión final.
 - `salida/stl/` — `base_sola_prueba.stl`: la base sola (el componente común está en `lib/base_premio.scad`).
 - `salida/previews/` — fotos y vistas de cada versión.
+- `lib/escultura.py` — herramientas comunes para esculpir las figuras en Python.
 - `herramientas/` — scripts para exportar, revisar el STL y hacer las fotos en oro.
 - `CLAUDE.md` — normas del proyecto y estilo de las figuras.
 
@@ -19,4 +20,5 @@ figura distinta para cada premio. Cada premio sale como un único STL listo para
 | Premio | STL | Estado |
 |---|---|---|
 | MVP del Año | `figuras/mvp/figura_v5.stl` (solo la figura) | aprobado |
+| El más suertudo | `figuras/suertudo/figura_v1.stl` (solo la figura) | aprobado |
 

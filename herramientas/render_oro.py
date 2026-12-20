@@ -178,6 +178,8 @@ luces = [(luz(n, w, t, c), az, el, d) for (n, w, t, az, el, d, c) in LUCES]
 # ---------------------------------------------------------------- cámara y render
 cam_d = bpy.data.cameras.new("camara")
 cam_d.lens = 70
+cam_d.clip_start = 0.001    # 1 mm: en los primeros planos la cámara está a menos de 10 cm (el valor por defecto)
+cam_d.clip_end = 100.0
 cam = bpy.data.objects.new("camara", cam_d)
 escena.collection.objects.link(cam)
 escena.camera = cam

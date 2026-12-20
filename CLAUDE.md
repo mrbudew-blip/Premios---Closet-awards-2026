@@ -61,6 +61,9 @@
   pies en z=0, centrada, mirando a -Y. Necesita python + numpy + scipy + scikit-image
   (pip install --user scikit-image). Ejemplo de referencia: figuras/mvp/figura_v5.py
   (trae huso, superelipsoide y la copa de revolución, reutilizables).
+- Herramientas comunes en lib/escultura.py (uniones, volúmenes, Bézier, siluetas 2D, malla,
+  STL, --res/--revisar): las figuras nuevas lo importan en vez de copiar código
+  (ejemplo: figuras/suertudo/figura_v1.py). La figura del MVP v5 no lo usa y no se toca.
 - Prueba rápida: python figura_vN.py --res 0.25 · final: python figura_vN.py (malla de 0,1-0,12 mm, ~1 min).
   Imprimibilidad: python figura_vN.py --revisar (paredes < 1,2 mm y rendijas < 0,6 mm, a escala 1).
 - figura_vN.scad solo importa el STL dentro de module figura(); premio.scad lo une a la base con
@@ -118,3 +121,26 @@
 - Brazo alzado: un "dorsal estirado" del costado al brazo deja la axila limpia y continua.
 - Postura abierta: las piernas separadas evitan las rendijas entre los muslos de la v4.
 - En la vista superior, los reflejos del oro pulido pueden parecer bultos: medir la malla antes de tocar.
+
+### El más suertudo v1 (trébol de cuatro hojas)
+- Formas planas con volumen (hojas, alas, placas): silueta 2D como curva (CubicSpline periódica)
+  -> distancia 2D en una tabla (esc.silueta) -> se "infla": canto de media elipse por delante y por
+  detrás + caras abombadas según la silueta difuminada (gaussiana). Nada de bolas.
+- Abombado: NUNCA usar la distancia al borde como altura en toda la hoja (deja aristas en el eje
+  medio); la silueta difuminada da una cúpula sin pliegues.
+- El canto con extrusión redondeada + abombado empinado deja un "ribete" (doble contorno): mejor
+  perfil elíptico continuo desde el borde.
+- La distancia tiene que ser buena también junto al canto: multiplicar "altura - z" por un factor
+  de pendiente la hace muy pequeña y, al fundir piezas, salen aletas finas. Calcular la distancia
+  real a la elipse del canto.
+- Si una pieza cambia de fórmula según la zona (canto / cara), los detalles (venas) tienen que estar
+  en las dos: si no, sale un corte fino en la frontera (lo detecta --revisar como "rendija").
+- Venas y grabados: el alisado se come ~0,1 mm; diseñarlas a 0,53-0,55 para que queden >= 0,4
+  (medirlas en la malla final comparando con los lados).
+- Tallo de tramos encadenados: unirlos con min normal (hmin), no con smin, o salen anillos. Su
+  arranque (tapón redondo) escondido dentro de otra pieza, o desde arriba se ve una bolita.
+- Tallo entre dos hojas: abrir un poco esas hojas y fundir fuerte junto al centro (k ~4), bajando
+  la fusión más abajo; si no, quedan rendijas tipo cremallera a los lados.
+- Genus esperado del premio del trébol: 0. Medidas: 70 × 40 × 80,9 mm a escala 1.
+- Blender: la cámara recorta lo que está a < 10 cm (clip_start por defecto); render_oro.py usa 1 mm
+  para que los primeros planos (detalle) no salgan cortados.
