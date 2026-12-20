@@ -4,6 +4,10 @@ Estatuillas de oro para los Closet Awards: una base común (bloque negro con pla
 figura distinta para cada premio. Cada premio sale como un único STL listo para imprimir
 (Elegoo Saturn 4 Ultra 16K).
 
+## ¿Solo quieres imprimir los premios?
+Lee **[MANUAL_DESCARGA.md](MANUAL_DESCARGA.md)**: cómo descargar el repositorio y generar, con un solo
+comando, el STL final de cada premio (en GitHub solo están las figuras sueltas, no los STL completos).
+
 ## Dónde está cada cosa
 - `lib/base_premio.scad` — la base común (no se toca desde las figuras).
 - `figuras/<premio>/` — la figura de cada premio:
