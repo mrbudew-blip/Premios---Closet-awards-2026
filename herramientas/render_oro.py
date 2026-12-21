@@ -24,6 +24,8 @@ ap.add_argument("--muestras", type=int, default=96)
 ap.add_argument("--px", type=int, default=1200)
 ap.add_argument("--facetas", action="store_true",
                 help="figura de caras planas y aristas vivas (muebles, objetos hechos en OpenSCAD)")
+ap.add_argument("--gris", action="store_true",
+                help="figura y placa en arcilla gris mate (para juzgar la forma sin el brillo del oro)")
 a = ap.parse_args(argv)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -54,6 +56,9 @@ ORO_PLACA = material("oro_placa", (1.0, 0.68, 0.26), 1.0, 0.40)
 NEGRO = material("negro_lacado", (0.005, 0.005, 0.006), 0.0, 0.25, brillo=0.12)
 LETRAS = material("letras", (0.01, 0.01, 0.01), 0.0, 0.7)
 FONDO = material("fondo", (0.007, 0.007, 0.008), 0.0, 1.0, brillo=0.0)   # escenario oscuro y mate
+if a.gris:   # arcilla gris mate: se ve la forma, no los reflejos
+    ORO_PULIDO = material("arcilla", (0.05, 0.05, 0.05), 0.0, 0.5, brillo=0.35)
+    ORO_PLACA = material("arcilla_placa", (0.04, 0.04, 0.04), 0.0, 0.6, brillo=0.3)
 
 
 # ---------------------------------------------------------------- importar piezas (mm -> m)
@@ -226,6 +231,9 @@ VISTAS = {  # azimut, elevación (grados)
     "espalda_alta": (198, 18),      # espalda, algo elevada y girada (como frontal_alta, por detrás)
     "tres_cuartos_b": (-35, 18),
     "placa": (0, 8),                # primer plano de la placa (la cara está echada 8° hacia atrás)
+    "cabeza": (20, 8),              # primeros planos de la cabeza (la parte más alta de la figura)
+    "cabeza_der": (70, 8),
+    "cabeza_izq": (-70, 8),
 }
 
 
@@ -267,6 +275,15 @@ for vista in [v.strip() for v in a.vistas.split(",") if v.strip()]:
         z_corte = f_hi.z - (f_hi.z - f_lo.z) * 0.42
         caja = [Vector((x, y, z)) for x in (f_lo.x, f_hi.x) for y in (f_lo.y, f_hi.y) for z in (z_corte, f_hi.z)]
         encuadrar(direccion, (caja[0] + caja[-1]) / 2, caja, 0.95)
+    elif vista.startswith("cabeza"):   # cabeza: lo más alto de la figura, cerca del punto más alto
+        tope = max(fig_pts, key=lambda p: p.z)
+        alto = tope.z - min(p.z for p in fig_pts)
+        sel = [p for p in fig_pts if p.z > tope.z - alto * 0.2
+               and (p.x - tope.x) ** 2 + (p.y - tope.y) ** 2 < (alto * 0.12) ** 2]
+        lo = Vector((min(p.x for p in sel), min(p.y for p in sel), min(p.z for p in sel)))
+        hi = Vector((max(p.x for p in sel), max(p.y for p in sel), max(p.z for p in sel)))
+        caja = [Vector((x, y, z)) for x in (lo.x, hi.x) for y in (lo.y, hi.y) for z in (lo.z, hi.z)]
+        encuadrar(direccion, (lo + hi) / 2, caja, 0.9)
     elif vista == "placa" and placa:
         p_pts = [v.co for v in placa.data.vertices]
         p_lo = Vector((min(p.x for p in p_pts), min(p.y for p in p_pts), min(p.z for p in p_pts)))
@@ -275,7 +292,7 @@ for vista in [v.strip() for v in a.vistas.split(",") if v.strip()]:
         encuadrar(direccion, (p_lo + p_hi) / 2, caja, 0.97)
     else:
         encuadrar(direccion, centro, pts)
-    ruta = os.path.join(a.salida, f"{a.nombre}_oro_{vista}.png")
+    ruta = os.path.join(a.salida, f"{a.nombre}_{'gris' if a.gris else 'oro'}_{vista}.png")
     escena.render.filepath = ruta
     bpy.ops.render.render(write_still=True)
     print(f"Foto {vista} -> {ruta}")
