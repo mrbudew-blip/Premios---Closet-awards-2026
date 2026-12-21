@@ -1,0 +1,1159 @@
+{
+ "mvp": {
+  "placa_piezas": 1,
+  "placa_genus": 55,
+  "resto_piezas": 1,
+  "resto_genus": 0,
+  "placa_vol": 2348.5896725121743,
+  "resto_vol": 156203.84260009113,
+  "base_vol": 158671.8653306808,
+  "delante_sobra": 0.0,
+  "delante_falta": 0.0,
+  "placa_visible_dif": 0.0,
+  "choque_placa_resto": 0.0,
+  "resto_sobra": 0.0,
+  "resto_falta_fuera": 0.0,
+  "letras_area": 297.9528441733465,
+  "letras_tapadas_area": 9.243646951259423,
+  "letras_pasantes_pct": 96.89761412517964,
+  "suelo_bajo_letras_pct": 99.99999493452061,
+  "holgura_medida": [
+   0.14965364150062688,
+   0.14965364150062688
+  ],
+  "placa_atras_z": -0.7000000000000002,
+  "placa_delante_z": 0.7,
+  "cara_atras_area": 1672.5713128614773,
+  "placa_grosor": 1.4000000000000001,
+  "pared_agujeros_falta": 0.0,
+  "oro_fino_trozos": 10,
+  "oro_fino_mm2": 0.12910409199366615,
+  "oro_fino_donde": [
+   [
+    32.1,
+    18.5,
+    0.024
+   ],
+   [
+    17.1,
+    14.8,
+    0.022
+   ],
+   [
+    17.1,
+    18.5,
+    0.021
+   ],
+   [
+    3.6,
+    18.2,
+    0.018
+   ],
+   [
+    1.4,
+    18.0,
+    0.015
+   ],
+   [
+    7.1,
+    16.3,
+    0.013
+   ],
+   [
+    8.4,
+    10.3,
+    0.004
+   ],
+   [
+    9.9,
+    10.3,
+    0.004
+   ],
+   [
+    32.0,
+    10.6,
+    0.004
+   ],
+   [
+    -18.2,
+    8.1,
+    0.003
+   ]
+  ],
+  "islas": 14,
+  "isla_min_mm2": 0.5179321098594352,
+  "puentes": 28,
+  "puente_largo_max": 0.8808349929128028,
+  "carpeta": "mvp",
+  "escala": 1.4,
+  "modo_puentes": "ocultos",
+  "tetones_placa": [
+   [
+    -40.45773773193359,
+    3.9300001813696
+   ],
+   [
+    40.452262268066406,
+    3.7800001813696005
+   ]
+  ],
+  "margen_tetones": [
+   1.701558109498468,
+   1.71
+  ],
+  "necesita": 1.7,
+  "placa": "bases/placa/Premio_01_MVP_Placa.stl",
+  "resto_base": "bases/resto_base/Premio_01_MVP_Resto_Base.stl",
+  "segundos": 1.0
+ },
+ "suertudo": {
+  "placa_piezas": 1,
+  "placa_genus": 56,
+  "resto_piezas": 1,
+  "resto_genus": 0,
+  "placa_vol": 1049.8341030025385,
+  "resto_vol": 56683.25171412379,
+  "base_vol": 57818.78499196862,
+  "delante_sobra": 0.0,
+  "delante_falta": 0.0,
+  "placa_visible_dif": 0.0,
+  "choque_placa_resto": 0.0,
+  "resto_sobra": 0.0,
+  "resto_falta_fuera": 0.0,
+  "letras_area": 140.90783250420003,
+  "letras_tapadas_area": 5.66078359547799,
+  "letras_pasantes_pct": 95.98263382888295,
+  "suelo_bajo_letras_pct": 99.99999846268481,
+  "holgura_medida": [
+   0.14965364150063065,
+   0.1496536415006302
+  ],
+  "placa_atras_z": -0.7000000000000002,
+  "placa_delante_z": 0.5,
+  "cara_atras_area": 865.406280475526,
+  "placa_grosor": 1.2000000000000002,
+  "pared_agujeros_falta": 0.0,
+  "oro_fino_trozos": 16,
+  "oro_fino_mm2": 1.3997520474158467,
+  "oro_fino_donde": [
+   [
+    26.1,
+    11.8,
+    0.328
+   ],
+   [
+    7.4,
+    7.9,
+    0.286
+   ],
+   [
+    24.3,
+    11.8,
+    0.284
+   ],
+   [
+    14.8,
+    11.7,
+    0.187
+   ],
+   [
+    17.1,
+    13.2,
+    0.17
+   ],
+   [
+    22.2,
+    10.9,
+    0.021
+   ],
+   [
+    22.2,
+    13.3,
+    0.02
+   ],
+   [
+    12.1,
+    10.9,
+    0.018
+   ],
+   [
+    20.0,
+    10.9,
+    0.018
+   ],
+   [
+    2.2,
+    13.0,
+    0.018
+   ],
+   [
+    0.9,
+    12.9,
+    0.015
+   ],
+   [
+    16.3,
+    13.2,
+    0.013
+   ]
+  ],
+  "islas": 13,
+  "isla_min_mm2": 0.2642505828270833,
+  "puentes": 26,
+  "puente_largo_max": 0.5251388736131213,
+  "carpeta": "suertudo",
+  "escala": 1.0,
+  "modo_puentes": "ocultos",
+  "tetones_placa": [
+   [
+    -28.341240692138673,
+    3.3300000347455123
+   ],
+   [
+    28.328759307861326,
+    3.180000034745513
+   ]
+  ],
+  "margen_tetones": [
+   1.701558109498468,
+   1.71
+  ],
+  "necesita": 1.7,
+  "placa": "bases/placa/Premio_02_Suertudo_Placa.stl",
+  "resto_base": "bases/resto_base/Premio_02_Suertudo_Resto_Base.stl",
+  "segundos": 0.9
+ },
+ "gracioso": {
+  "placa_piezas": 1,
+  "placa_genus": 58,
+  "resto_piezas": 1,
+  "resto_genus": 0,
+  "placa_vol": 1047.0068228262285,
+  "resto_vol": 56593.42279120178,
+  "base_vol": 57726.90551168772,
+  "delante_sobra": 0.0,
+  "delante_falta": 0.0,
+  "placa_visible_dif": 0.0,
+  "choque_placa_resto": 0.0,
+  "resto_sobra": 0.0,
+  "resto_falta_fuera": 0.0,
+  "letras_area": 143.47099422102727,
+  "letras_tapadas_area": 6.157813312172557,
+  "letras_pasantes_pct": 95.70797334638526,
+  "suelo_bajo_letras_pct": 99.99999905573898,
+  "holgura_medida": [
+   0.14965364150063065,
+   0.1496536415006302
+  ],
+  "placa_atras_z": -0.7000000000000002,
+  "placa_delante_z": 0.5,
+  "cara_atras_area": 863.3401480232109,
+  "placa_grosor": 1.2000000000000002,
+  "pared_agujeros_falta": 0.0,
+  "oro_fino_trozos": 13,
+  "oro_fino_mm2": 0.5384376891623707,
+  "oro_fino_donde": [
+   [
+    26.0,
+    11.8,
+    0.325
+   ],
+   [
+    24.3,
+    12.2,
+    0.07
+   ],
+   [
+    9.7,
+    10.7,
+    0.033
+   ],
+   [
+    10.2,
+    11.0,
+    0.021
+   ],
+   [
+    2.3,
+    13.1,
+    0.018
+   ],
+   [
+    0.9,
+    13.0,
+    0.015
+   ],
+   [
+    12.3,
+    13.3,
+    0.014
+   ],
+   [
+    4.7,
+    11.0,
+    0.01
+   ],
+   [
+    14.5,
+    11.0,
+    0.01
+   ],
+   [
+    25.5,
+    11.0,
+    0.009
+   ],
+   [
+    10.3,
+    13.4,
+    0.008
+   ],
+   [
+    6.7,
+    7.2,
+    0.003
+   ]
+  ],
+  "islas": 14,
+  "isla_min_mm2": 0.26425058282708336,
+  "puentes": 28,
+  "puente_largo_max": 0.5359979716752877,
+  "carpeta": "gracioso",
+  "escala": 1.0,
+  "modo_puentes": "ocultos",
+  "tetones_placa": [
+   [
+    -28.341240692138673,
+    3.3300000347455123
+   ],
+   [
+    28.328759307861326,
+    3.180000034745513
+   ]
+  ],
+  "margen_tetones": [
+   1.701558109498468,
+   1.71
+  ],
+  "necesita": 1.7,
+  "placa": "bases/placa/Premio_03_Gracioso_Placa.stl",
+  "resto_base": "bases/resto_base/Premio_03_Gracioso_Resto_Base.stl",
+  "segundos": 0.9
+ },
+ "dormilon": {
+  "placa_piezas": 1,
+  "placa_genus": 66,
+  "resto_piezas": 1,
+  "resto_genus": 0,
+  "placa_vol": 1024.1461805400627,
+  "resto_vol": 56593.422805658556,
+  "base_vol": 57711.04670744846,
+  "delante_sobra": 0.0,
+  "delante_falta": 0.0,
+  "placa_visible_dif": 0.0,
+  "choque_placa_resto": 0.0,
+  "resto_sobra": 0.0,
+  "resto_falta_fuera": 0.0,
+  "letras_area": 163.29452927711733,
+  "letras_tapadas_area": 8.013011068897548,
+  "letras_pasantes_pct": 95.0929090494519,
+  "suelo_bajo_letras_pct": 99.99999876267756,
+  "holgura_medida": [
+   0.14965364150063065,
+   0.1496536415006302
+  ],
+  "placa_atras_z": -0.7000000000000002,
+  "placa_delante_z": 0.5,
+  "cara_atras_area": 845.3718111649855,
+  "placa_grosor": 1.2000000000000002,
+  "pared_agujeros_falta": 0.0,
+  "oro_fino_trozos": 19,
+  "oro_fino_mm2": 0.7566367233788608,
+  "oro_fino_donde": [
+   [
+    21.4,
+    14.2,
+    0.324
+   ],
+   [
+    4.3,
+    8.6,
+    0.199
+   ],
+   [
+    19.7,
+    14.7,
+    0.059
+   ],
+   [
+    17.5,
+    13.4,
+    0.022
+   ],
+   [
+    21.1,
+    7.7,
+    0.022
+   ],
+   [
+    10.4,
+    15.7,
+    0.014
+   ],
+   [
+    13.3,
+    15.7,
+    0.013
+   ],
+   [
+    15.7,
+    10.1,
+    0.013
+   ],
+   [
+    12.3,
+    15.8,
+    0.01
+   ],
+   [
+    14.7,
+    10.1,
+    0.01
+   ],
+   [
+    18.8,
+    7.7,
+    0.01
+   ],
+   [
+    12.7,
+    7.7,
+    0.01
+   ]
+  ],
+  "islas": 18,
+  "isla_min_mm2": 0.2642505828270839,
+  "puentes": 36,
+  "puente_largo_max": 0.5566331784750407,
+  "carpeta": "dormilon",
+  "escala": 1.0,
+  "modo_puentes": "ocultos",
+  "tetones_placa": [
+   [
+    -28.341240692138673,
+    3.3300000347455123
+   ],
+   [
+    28.328759307861326,
+    3.180000034745513
+   ]
+  ],
+  "margen_tetones": [
+   1.701558109498468,
+   1.71
+  ],
+  "necesita": 1.7,
+  "placa": "bases/placa/Premio_04_Dormilon_Placa.stl",
+  "resto_base": "bases/resto_base/Premio_04_Dormilon_Resto_Base.stl",
+  "segundos": 1.0
+ },
+ "deja_en_visto": {
+  "placa_piezas": 1,
+  "placa_genus": 58,
+  "resto_piezas": 1,
+  "resto_genus": 0,
+  "placa_vol": 1044.4301606489184,
+  "resto_vol": 56608.10097216412,
+  "base_vol": 57739.6630600263,
+  "delante_sobra": 0.0,
+  "delante_falta": 0.0,
+  "placa_visible_dif": 0.0,
+  "choque_placa_resto": 0.0,
+  "resto_sobra": 0.0,
+  "resto_falta_fuera": 0.0,
+  "letras_area": 145.87179539116755,
+  "letras_tapadas_area": 6.766411385221892,
+  "letras_pasantes_pct": 95.36139843409948,
+  "suelo_bajo_letras_pct": 99.99999934825216,
+  "holgura_medida": [
+   0.14965364150063065,
+   0.1496536415006302
+  ],
+  "placa_atras_z": -0.7000000000000002,
+  "placa_delante_z": 0.5,
+  "cara_atras_area": 861.5479454661744,
+  "placa_grosor": 1.2000000000000002,
+  "pared_agujeros_falta": 0.0,
+  "oro_fino_trozos": 6,
+  "oro_fino_mm2": 0.5008343246999772,
+  "oro_fino_donde": [
+   [
+    4.6,
+    11.9,
+    0.235
+   ],
+   [
+    12.3,
+    11.9,
+    0.235
+   ],
+   [
+    8.1,
+    11.0,
+    0.012
+   ],
+   [
+    14.1,
+    13.6,
+    0.011
+   ],
+   [
+    7.2,
+    6.9,
+    0.004
+   ],
+   [
+    6.1,
+    6.9,
+    0.004
+   ]
+  ],
+  "islas": 14,
+  "isla_min_mm2": 0.26425058282708336,
+  "puentes": 28,
+  "puente_largo_max": 0.6040234021787452,
+  "carpeta": "deja_en_visto",
+  "escala": 1.0,
+  "modo_puentes": "ocultos",
+  "tetones_placa": [
+   [
+    -28.341240692138673,
+    3.3300000347455123
+   ],
+   [
+    28.328759307861326,
+    3.180000034745513
+   ]
+  ],
+  "margen_tetones": [
+   1.701558109498468,
+   1.71
+  ],
+  "necesita": 1.7,
+  "placa": "bases/placa/Premio_05_Deja_en_visto_Placa.stl",
+  "resto_base": "bases/resto_base/Premio_05_Deja_en_visto_Resto_Base.stl",
+  "segundos": 0.9
+ },
+ "desaparecido": {
+  "placa_piezas": 1,
+  "placa_genus": 61,
+  "resto_piezas": 1,
+  "resto_genus": 0,
+  "placa_vol": 1048.669863832874,
+  "resto_vol": 56721.944261127726,
+  "base_vol": 57856.10716448576,
+  "delante_sobra": 0.0,
+  "delante_falta": 0.0,
+  "placa_visible_dif": 0.0,
+  "choque_placa_resto": 0.0,
+  "resto_sobra": 0.0,
+  "resto_falta_fuera": 0.0,
+  "letras_area": 142.62078505544855,
+  "letras_tapadas_area": 7.4433941351988935,
+  "letras_pasantes_pct": 94.7809892279691,
+  "suelo_bajo_letras_pct": 99.99999617340475,
+  "holgura_medida": [
+   0.14965364150063065,
+   0.1496536415006302
+  ],
+  "placa_atras_z": -0.7000000000000002,
+  "placa_delante_z": 0.5,
+  "cara_atras_area": 865.4759313416012,
+  "placa_grosor": 1.2000000000000002,
+  "pared_agujeros_falta": 0.0,
+  "oro_fino_trozos": 15,
+  "oro_fino_mm2": 1.3956381718222504,
+  "oro_fino_donde": [
+   [
+    26.1,
+    11.8,
+    0.328
+   ],
+   [
+    7.4,
+    7.8,
+    0.286
+   ],
+   [
+    24.3,
+    11.9,
+    0.284
+   ],
+   [
+    17.1,
+    11.8,
+    0.187
+   ],
+   [
+    4.1,
+    11.8,
+    0.187
+   ],
+   [
+    22.2,
+    11.0,
+    0.02
+   ],
+   [
+    22.2,
+    13.3,
+    0.02
+   ],
+   [
+    10.1,
+    13.3,
+    0.02
+   ],
+   [
+    10.1,
+    11.0,
+    0.018
+   ],
+   [
+    14.7,
+    13.3,
+    0.013
+   ],
+   [
+    12.8,
+    11.0,
+    0.009
+   ],
+   [
+    8.1,
+    11.0,
+    0.009
+   ]
+  ],
+  "islas": 17,
+  "isla_min_mm2": 0.2642506179039519,
+  "puentes": 34,
+  "puente_largo_max": 0.5384774346068308,
+  "carpeta": "desaparecido",
+  "escala": 1.0,
+  "modo_puentes": "ocultos",
+  "tetones_placa": [
+   [
+    -28.341240692138673,
+    3.3300000347455123
+   ],
+   [
+    28.328759307861326,
+    3.180000034745513
+   ]
+  ],
+  "margen_tetones": [
+   1.701558109498468,
+   1.71
+  ],
+  "necesita": 1.7,
+  "placa": "bases/placa/Premio_06_Desaparecido_Placa.stl",
+  "resto_base": "bases/resto_base/Premio_06_Desaparecido_Resto_Base.stl",
+  "segundos": 1.0
+ },
+ "siempre_tarde": {
+  "placa_piezas": 1,
+  "placa_genus": 59,
+  "resto_piezas": 1,
+  "resto_genus": 0,
+  "placa_vol": 1054.3576474947724,
+  "resto_vol": 56625.20007370177,
+  "base_vol": 57763.46623803436,
+  "delante_sobra": 0.0,
+  "delante_falta": 0.0,
+  "placa_visible_dif": 0.0,
+  "choque_placa_resto": 0.0,
+  "resto_sobra": 0.0,
+  "resto_falta_fuera": 0.0,
+  "letras_area": 137.49174553821254,
+  "letras_tapadas_area": 6.509263645136862,
+  "letras_pasantes_pct": 95.26570586499116,
+  "suelo_bajo_letras_pct": 99.99999854194337,
+  "holgura_medida": [
+   0.14965364150063065,
+   0.1496536415006302
+  ],
+  "placa_atras_z": -0.7000000000000002,
+  "placa_delante_z": 0.5,
+  "cara_atras_area": 869.6708478925344,
+  "placa_grosor": 1.2000000000000002,
+  "pared_agujeros_falta": 0.0,
+  "oro_fino_trozos": 14,
+  "oro_fino_mm2": 0.7082044691546135,
+  "oro_fino_donde": [
+   [
+    15.2,
+    11.8,
+    0.188
+   ],
+   [
+    5.3,
+    11.8,
+    0.188
+   ],
+   [
+    26.5,
+    11.8,
+    0.188
+   ],
+   [
+    23.8,
+    11.0,
+    0.021
+   ],
+   [
+    23.8,
+    13.4,
+    0.021
+   ],
+   [
+    10.5,
+    13.4,
+    0.02
+   ],
+   [
+    10.5,
+    11.0,
+    0.019
+   ],
+   [
+    12.8,
+    13.3,
+    0.013
+   ],
+   [
+    21.8,
+    13.3,
+    0.013
+   ],
+   [
+    7.9,
+    13.3,
+    0.012
+   ],
+   [
+    6.9,
+    13.3,
+    0.009
+   ],
+   [
+    19.8,
+    11.0,
+    0.009
+   ]
+  ],
+  "islas": 15,
+  "isla_min_mm2": 0.2642505828270833,
+  "puentes": 30,
+  "puente_largo_max": 0.5251388736131213,
+  "carpeta": "siempre_tarde",
+  "escala": 1.0,
+  "modo_puentes": "ocultos",
+  "tetones_placa": [
+   [
+    -28.341240692138673,
+    3.3300000347455123
+   ],
+   [
+    28.328759307861326,
+    3.180000034745513
+   ]
+  ],
+  "margen_tetones": [
+   1.701558109498468,
+   1.71
+  ],
+  "necesita": 1.7,
+  "placa": "bases/placa/Premio_07_Siempre_tarde_Placa.stl",
+  "resto_base": "bases/resto_base/Premio_07_Siempre_tarde_Resto_Base.stl",
+  "segundos": 0.9
+ },
+ "boca_suelta": {
+  "placa_piezas": 1,
+  "placa_genus": 55,
+  "resto_piezas": 1,
+  "resto_genus": 0,
+  "placa_vol": 1035.6014128462766,
+  "resto_vol": 56639.84972301814,
+  "base_vol": 57765.45193471983,
+  "delante_sobra": 0.0,
+  "delante_falta": 0.0,
+  "placa_visible_dif": 0.0,
+  "choque_placa_resto": 0.0,
+  "resto_sobra": 0.0,
+  "resto_falta_fuera": 0.0,
+  "letras_area": 153.321641478726,
+  "letras_tapadas_area": 6.98854456673423,
+  "letras_pasantes_pct": 95.44190598317856,
+  "suelo_bajo_letras_pct": 99.9999982962721,
+  "holgura_medida": [
+   0.14965364150063065,
+   0.1496536415006302
+  ],
+  "placa_atras_z": -0.7000000000000002,
+  "placa_delante_z": 0.5,
+  "cara_atras_area": 854.3202321628711,
+  "placa_grosor": 1.2000000000000002,
+  "pared_agujeros_falta": 0.0,
+  "oro_fino_trozos": 6,
+  "oro_fino_mm2": 0.06996855688469807,
+  "oro_fino_donde": [
+   [
+    2.1,
+    12.6,
+    0.021
+   ],
+   [
+    26.0,
+    10.3,
+    0.014
+   ],
+   [
+    10.0,
+    10.3,
+    0.014
+   ],
+   [
+    16.8,
+    10.4,
+    0.012
+   ],
+   [
+    7.1,
+    7.2,
+    0.004
+   ],
+   [
+    6.0,
+    7.2,
+    0.004
+   ]
+  ],
+  "islas": 15,
+  "isla_min_mm2": 0.2642505828270839,
+  "puentes": 29,
+  "puente_largo_max": 0.6616444288795602,
+  "carpeta": "boca_suelta",
+  "escala": 1.0,
+  "modo_puentes": "ocultos",
+  "tetones_placa": [
+   [
+    -28.341240692138673,
+    3.3300000347455123
+   ],
+   [
+    28.328759307861326,
+    3.180000034745513
+   ]
+  ],
+  "margen_tetones": [
+   1.701558109498468,
+   1.71
+  ],
+  "necesita": 1.7,
+  "placa": "bases/placa/Premio_08_Boca_suelta_Placa.stl",
+  "resto_base": "bases/resto_base/Premio_08_Boca_suelta_Resto_Base.stl",
+  "segundos": 0.9
+ },
+ "sabio": {
+  "placa_piezas": 1,
+  "placa_genus": 54,
+  "resto_piezas": 1,
+  "resto_genus": 0,
+  "placa_vol": 1022.7448605451985,
+  "resto_vol": 56624.830036490646,
+  "base_vol": 57742.1426395311,
+  "delante_sobra": 0.0,
+  "delante_falta": 0.0,
+  "placa_visible_dif": 0.0,
+  "choque_placa_resto": 0.0,
+  "resto_sobra": 0.0,
+  "resto_falta_fuera": 0.0,
+  "letras_area": 163.68366844294877,
+  "letras_tapadas_area": 6.144309529718058,
+  "letras_pasantes_pct": 96.24622933481012,
+  "suelo_bajo_letras_pct": 99.99999999144457,
+  "holgura_medida": [
+   0.14965364150063065,
+   0.1496536415006302
+  ],
+  "placa_atras_z": -0.7000000000000002,
+  "placa_delante_z": 0.5,
+  "cara_atras_area": 843.1139693516056,
+  "placa_grosor": 1.2000000000000002,
+  "pared_agujeros_falta": 0.0,
+  "oro_fino_trozos": 9,
+  "oro_fino_mm2": 0.11574318495602802,
+  "oro_fino_donde": [
+   [
+    3.0,
+    13.5,
+    0.018
+   ],
+   [
+    6.0,
+    10.7,
+    0.017
+   ],
+   [
+    16.2,
+    10.7,
+    0.017
+   ],
+   [
+    25.0,
+    10.8,
+    0.015
+   ],
+   [
+    1.2,
+    13.4,
+    0.015
+   ],
+   [
+    18.7,
+    13.8,
+    0.014
+   ],
+   [
+    18.7,
+    10.8,
+    0.013
+   ],
+   [
+    7.1,
+    6.5,
+    0.004
+   ],
+   [
+    6.0,
+    6.5,
+    0.004
+   ]
+  ],
+  "islas": 13,
+  "isla_min_mm2": 0.26425058282708336,
+  "puentes": 26,
+  "puente_largo_max": 0.6670261046399303,
+  "carpeta": "sabio",
+  "escala": 1.0,
+  "modo_puentes": "ocultos",
+  "tetones_placa": [
+   [
+    -28.341240692138673,
+    3.3300000347455123
+   ],
+   [
+    28.328759307861326,
+    3.180000034745513
+   ]
+  ],
+  "margen_tetones": [
+   1.701558109498468,
+   1.71
+  ],
+  "necesita": 1.7,
+  "placa": "bases/placa/Premio_09_Sabio_Placa.stl",
+  "resto_base": "bases/resto_base/Premio_09_Sabio_Resto_Base.stl",
+  "segundos": 0.8
+ },
+ "correa": {
+  "placa_piezas": 1,
+  "placa_genus": 60,
+  "resto_piezas": 1,
+  "resto_genus": 0,
+  "placa_vol": 1058.0913192504513,
+  "resto_vol": 56624.8300369942,
+  "base_vol": 57765.38216076621,
+  "delante_sobra": 0.0,
+  "delante_falta": 0.0,
+  "placa_visible_dif": 0.0,
+  "choque_placa_resto": 0.0,
+  "resto_sobra": 0.0,
+  "resto_falta_fuera": 0.0,
+  "letras_area": 134.63424238746356,
+  "letras_tapadas_area": 7.118602180595378,
+  "letras_pasantes_pct": 94.71263621025268,
+  "suelo_bajo_letras_pct": 99.9999996034591,
+  "holgura_medida": [
+   0.14965364150063065,
+   0.1496536415006302
+  ],
+  "placa_atras_z": -0.7000000000000002,
+  "placa_delante_z": 0.5,
+  "cara_atras_area": 873.1376890638369,
+  "placa_grosor": 1.2000000000000002,
+  "pared_agujeros_falta": 0.0,
+  "oro_fino_trozos": 12,
+  "oro_fino_mm2": 0.739537321855494,
+  "oro_fino_donde": [
+   [
+    7.4,
+    8.3,
+    0.286
+   ],
+   [
+    9.5,
+    11.4,
+    0.179
+   ],
+   [
+    17.4,
+    11.4,
+    0.179
+   ],
+   [
+    14.8,
+    10.6,
+    0.02
+   ],
+   [
+    14.7,
+    12.9,
+    0.02
+   ],
+   [
+    5.4,
+    12.9,
+    0.013
+   ],
+   [
+    7.2,
+    12.9,
+    0.013
+   ],
+   [
+    21.7,
+    10.6,
+    0.009
+   ],
+   [
+    11.4,
+    10.6,
+    0.009
+   ],
+   [
+    23.6,
+    12.9,
+    0.009
+   ],
+   [
+    6.9,
+    7.7,
+    0.003
+   ],
+   [
+    7.9,
+    7.7,
+    0.003
+   ]
+  ],
+  "islas": 16,
+  "isla_min_mm2": 0.2642505828270839,
+  "puentes": 32,
+  "puente_largo_max": 0.5251388736131213,
+  "carpeta": "correa",
+  "escala": 1.0,
+  "modo_puentes": "ocultos",
+  "tetones_placa": [
+   [
+    -28.341240692138673,
+    3.3300000347455123
+   ],
+   [
+    28.328759307861326,
+    3.180000034745513
+   ]
+  ],
+  "margen_tetones": [
+   1.701558109498468,
+   1.71
+  ],
+  "necesita": 1.7,
+  "placa": "bases/placa/Premio_10_Correa_Placa.stl",
+  "resto_base": "bases/resto_base/Premio_10_Correa_Resto_Base.stl",
+  "segundos": 0.9
+ },
+ "closet": {
+  "placa_piezas": 1,
+  "placa_genus": 41,
+  "resto_piezas": 1,
+  "resto_genus": 0,
+  "placa_vol": 1066.737664649103,
+  "resto_vol": 56593.42279486135,
+  "base_vol": 57740.594814093995,
+  "delante_sobra": 0.0,
+  "delante_falta": 0.0,
+  "placa_visible_dif": 0.0,
+  "choque_placa_resto": 0.0,
+  "resto_sobra": 0.0,
+  "resto_falta_fuera": 0.0,
+  "letras_area": 126.35949867259116,
+  "letras_tapadas_area": 4.5519057875120374,
+  "letras_pasantes_pct": 96.39765444202463,
+  "suelo_bajo_letras_pct": 99.99999889073999,
+  "holgura_medida": [
+   0.14965364150063065,
+   0.1496536415006302
+  ],
+  "placa_atras_z": -0.7000000000000002,
+  "placa_delante_z": 0.5,
+  "cara_atras_area": 878.8457377838987,
+  "placa_grosor": 1.2000000000000002,
+  "pared_agujeros_falta": 0.0,
+  "oro_fino_trozos": 3,
+  "oro_fino_mm2": 0.012999245479246864,
+  "oro_fino_donde": [
+   [
+    26.1,
+    9.5,
+    0.005
+   ],
+   [
+    8.9,
+    10.5,
+    0.004
+   ],
+   [
+    25.3,
+    10.6,
+    0.003
+   ]
+  ],
+  "islas": 9,
+  "isla_min_mm2": 0.2642505828270833,
+  "puentes": 18,
+  "puente_largo_max": 0.6240805737851304,
+  "carpeta": "closet",
+  "escala": 1.0,
+  "modo_puentes": "ocultos",
+  "tetones_placa": [
+   [
+    -28.341240692138673,
+    3.3300000347455123
+   ],
+   [
+    28.328759307861326,
+    3.180000034745513
+   ]
+  ],
+  "margen_tetones": [
+   1.701558109498468,
+   1.71
+  ],
+  "necesita": 1.7,
+  "placa": "bases/placa/Premio_11_Closet_Placa.stl",
+  "resto_base": "bases/resto_base/Premio_11_Closet_Resto_Base.stl",
+  "segundos": 0.7
+ }
+}
