@@ -366,6 +366,12 @@ def main():
     for num, (carpeta, nombre, titulo, escala) in enumerate(A.PREMIOS, 1):
         if solo and carpeta not in solo:
             continue
+        if carpeta not in informe:
+            # el Dúo del año (premios 12 y 13) no está en Premios_Por_Partes: su base entera (con los agujeros
+            # de la figura) sale de separar_premios.py dentro de Premios_3_Partes (ver el LEEME)
+            print(f"[{carpeta}] no está en {ORIGEN}: se salta. Para rehacerlo: separar_premios.py --origen "
+                  f"<premios> --solo {carpeta} y después dividir_bases.py --origen Premios_3_Partes --solo {carpeta}")
+            continue
         res, _ = procesar(num, carpeta, nombre, escala, a.puentes, informe, dest=a.destino or None)
         todo[carpeta] = res
         print(json.dumps({k: (round(v, 5) if isinstance(v, float) else v) for k, v in res.items()},

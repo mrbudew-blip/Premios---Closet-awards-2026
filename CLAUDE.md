@@ -329,3 +329,8 @@
 - Antebrazo alzado sobre la propia cabeza: dejar >= 2 mm. Huella del derecho a >= 0,6 mm de la ranura.
 - Genus 1 en cada premio (piernas + base). Medidas a escala 1: izquierdo 81 × 40 × 101,5 y derecho
   77,2 × 40 × 101,6 (la mano alzada sobresale 7 mm de su base, por encima de la del compañero).
+- En 3 partes (Premios_3_Partes, premios 12 y 13): no está en Premios_Por_Partes; se separa allí con
+  separar_premios.py --origen salida/stl --solo duo_izq,duo_der y dividir_bases.py --origen Premios_3_Partes
+  (comandos en su LEEME). Un tetón Ø 2,4 por zapatilla, como el MVP. El saliente del encaje llega a z = 27,
+  0,01 mm por encima del corte (26,99): sin base_extra en anclajes.py salía con la figura como lámina suelta.
+  Esas herramientas necesitan pip install --user shapely manifold3d trimesh rtree.

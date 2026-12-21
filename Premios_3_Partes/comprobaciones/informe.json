@@ -928,5 +928,187 @@
   "base_vertices_simplificados": 3495,
   "base_desviacion_max_um": 0.0041,
   "segundos": 0.7
+ },
+ "duo_izq": {
+  "carpeta": "duo_izq",
+  "titulo": "Dúo del año (izquierdo)",
+  "escala": 1.0,
+  "base": "bases/Premio_12_Duo_Izquierdo_Base.stl",
+  "figura": "figuras/Premio_12_Duo_Izquierdo_Figura.stl",
+  "sin_figura": false,
+  "z_corte": 26.989999771118164,
+  "anclaje": {
+   "modo": "polo",
+   "n": 2,
+   "d": 2.4,
+   "L": 5.0,
+   "agujero_d": 2.7,
+   "agujero_prof": 5.6,
+   "holgura": 0.15,
+   "chaflan_boca": 0.25,
+   "posiciones": [
+    [
+     22.12,
+     2.563
+    ],
+    [
+     10.041,
+     -7.178
+    ]
+   ]
+  },
+  "huella": {
+   "islas": 2,
+   "area": 107.92,
+   "bbox": [
+    2.28,
+    -10.48,
+    26.18,
+    5.67
+   ]
+  },
+  "margen_boca_min": 0.809,
+  "agujeros_tapados": true,
+  "separacion": 15.52,
+  "pared_entre_agujeros": 12.32,
+  "pared_base_min": 4.62,
+  "figura_piezas": 1,
+  "figura_genus": 0,
+  "figura_genus_original": 0,
+  "base_piezas": 1,
+  "base_genus": 0,
+  "figura_vol": 7503.24,
+  "base_vol": 63024.98,
+  "original_vol": 70548.25,
+  "figura_bbox": [
+   2.028,
+   -11.413,
+   21.991,
+   36.335,
+   13.416,
+   101.49
+  ],
+  "base_bbox": [
+   -35.0,
+   -20.0,
+   0.0,
+   45.999,
+   20.0,
+   27.0
+  ],
+  "choque_montaje": 0.0,
+  "sobra_vs_original": 0.0,
+  "falta_vs_original": 20.0335,
+  "falta_esperada": 20.0336,
+  "falta_fuera_de_agujeros": 0.0918,
+  "lamina_1micra": 0.1079,
+  "teton_asoma": 0.0,
+  "centro_masas": [
+   12.64,
+   -0.29,
+   66.66
+  ],
+  "cm_dentro_huella": true,
+  "cm_margen": 3.99,
+  "holgura_medida": [
+   0.1496,
+   0.1496
+  ],
+  "figura_vertices_simplificados": 49,
+  "figura_desviacion_max_um": 0.0078,
+  "base_vertices_simplificados": 5194,
+  "base_desviacion_max_um": 0.0046,
+  "segundos": 16.6
+ },
+ "duo_der": {
+  "carpeta": "duo_der",
+  "titulo": "Dúo del año (derecho)",
+  "escala": 1.0,
+  "base": "bases/Premio_13_Duo_Derecho_Base.stl",
+  "figura": "figuras/Premio_13_Duo_Derecho_Figura.stl",
+  "sin_figura": false,
+  "z_corte": 26.989999771118164,
+  "anclaje": {
+   "modo": "polo",
+   "n": 2,
+   "d": 2.4,
+   "L": 5.0,
+   "agujero_d": 2.7,
+   "agujero_prof": 5.6,
+   "holgura": 0.15,
+   "chaflan_boca": 0.25,
+   "posiciones": [
+    [
+     -18.488,
+     2.562
+    ],
+    [
+     -6.093,
+     -8.595
+    ]
+   ]
+  },
+  "huella": {
+   "islas": 2,
+   "area": 107.89,
+   "bbox": [
+    -22.95,
+    -12.48,
+    0.56,
+    5.81
+   ]
+  },
+  "margen_boca_min": 0.803,
+  "agujeros_tapados": true,
+  "separacion": 16.68,
+  "pared_entre_agujeros": 13.48,
+  "pared_base_min": 3.2,
+  "figura_piezas": 1,
+  "figura_genus": 0,
+  "figura_genus_original": 0,
+  "base_piezas": 1,
+  "base_genus": 0,
+  "figura_vol": 7598.81,
+  "base_vol": 57930.1,
+  "original_vol": 65548.94,
+  "figura_bbox": [
+   -42.219,
+   -15.079,
+   21.991,
+   0.996,
+   7.929,
+   101.649
+  ],
+  "base_bbox": [
+   -35.0,
+   -20.0,
+   0.0,
+   35.0,
+   20.0,
+   26.99
+  ],
+  "choque_montaje": 0.0,
+  "sobra_vs_original": 0.0,
+  "falta_vs_original": 20.0335,
+  "falta_esperada": 20.0336,
+  "falta_fuera_de_agujeros": 0.0917,
+  "lamina_1micra": 0.1079,
+  "teton_asoma": 0.0,
+  "centro_masas": [
+   -13.64,
+   -1.5,
+   66.93
+  ],
+  "cm_dentro_huella": true,
+  "cm_margen": 4.47,
+  "holgura_medida": [
+   0.1496,
+   0.1496
+  ],
+  "figura_vertices_simplificados": 12,
+  "figura_desviacion_max_um": 0.0063,
+  "base_vertices_simplificados": 5226,
+  "base_desviacion_max_um": 0.0041,
+  "segundos": 17.5
  }
 }

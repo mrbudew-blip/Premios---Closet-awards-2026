@@ -1155,5 +1155,189 @@
   "placa": "bases/placa/Premio_11_Closet_Placa.stl",
   "resto_base": "bases/resto_base/Premio_11_Closet_Resto_Base.stl",
   "segundos": 0.7
+ },
+ "duo_izq": {
+  "placa_piezas": 1,
+  "placa_genus": 57,
+  "resto_piezas": 1,
+  "resto_genus": 0,
+  "placa_vol": 1035.3067351514371,
+  "resto_vol": 61899.72270257303,
+  "base_vol": 63024.98049567028,
+  "delante_sobra": 1.1775843187556995e-08,
+  "delante_falta": 0.0,
+  "placa_visible_dif": 0.0,
+  "choque_placa_resto": 0.0,
+  "resto_sobra": 0.0,
+  "resto_falta_fuera": 0.0,
+  "letras_area": 153.7521740769804,
+  "letras_tapadas_area": 7.432468589002886,
+  "letras_pasantes_pct": 95.16594244366156,
+  "suelo_bajo_letras_pct": 99.99999915947402,
+  "holgura_medida": [
+   0.14965364150063065,
+   0.1496536415006302
+  ],
+  "placa_atras_z": -0.7000000000000002,
+  "placa_delante_z": 0.5,
+  "cara_atras_area": 854.333624260239,
+  "placa_grosor": 1.2000000000000002,
+  "pared_agujeros_falta": 0.0,
+  "oro_fino_trozos": 7,
+  "oro_fino_mm2": 0.07351817691434581,
+  "oro_fino_donde": [
+   [
+    20.3,
+    10.3,
+    0.014
+   ],
+   [
+    22.7,
+    13.2,
+    0.014
+   ],
+   [
+    11.6,
+    10.4,
+    0.013
+   ],
+   [
+    11.6,
+    13.2,
+    0.012
+   ],
+   [
+    4.7,
+    10.4,
+    0.012
+   ],
+   [
+    7.1,
+    7.2,
+    0.004
+   ],
+   [
+    6.0,
+    7.2,
+    0.004
+   ]
+  ],
+  "islas": 15,
+  "isla_min_mm2": 0.26425058282708425,
+  "puentes": 30,
+  "puente_largo_max": 0.6669521053380212,
+  "carpeta": "duo_izq",
+  "escala": 1.0,
+  "modo_puentes": "ocultos",
+  "tetones_placa": [
+   [
+    -28.341240692138673,
+    3.3300000347455123
+   ],
+   [
+    28.328759307861326,
+    3.180000034745513
+   ]
+  ],
+  "margen_tetones": [
+   1.701558109498468,
+   1.71
+  ],
+  "necesita": 1.7,
+  "placa": "bases/placa/Premio_12_Duo_Izquierdo_Placa.stl",
+  "resto_base": "bases/resto_base/Premio_12_Duo_Izquierdo_Resto_Base.stl",
+  "segundos": 0.9
+ },
+ "duo_der": {
+  "placa_piezas": 1,
+  "placa_genus": 57,
+  "resto_piezas": 1,
+  "resto_genus": 0,
+  "placa_vol": 1035.3067350387553,
+  "resto_vol": 56804.84159475958,
+  "base_vol": 57930.0994028877,
+  "delante_sobra": 0.0,
+  "delante_falta": 0.0,
+  "placa_visible_dif": 0.0,
+  "choque_placa_resto": 0.0,
+  "resto_sobra": 0.0,
+  "resto_falta_fuera": 0.0,
+  "letras_area": 153.75217446350007,
+  "letras_tapadas_area": 7.432468898168278,
+  "letras_pasantes_pct": 95.16594225473364,
+  "suelo_bajo_letras_pct": 99.99999899835835,
+  "holgura_medida": [
+   0.14965364150063065,
+   0.1496536415006302
+  ],
+  "placa_atras_z": -0.7000000000000002,
+  "placa_delante_z": 0.5,
+  "cara_atras_area": 854.3336242383427,
+  "placa_grosor": 1.2000000000000002,
+  "pared_agujeros_falta": 0.0,
+  "oro_fino_trozos": 7,
+  "oro_fino_mm2": 0.0735181851160145,
+  "oro_fino_donde": [
+   [
+    20.3,
+    10.3,
+    0.014
+   ],
+   [
+    22.7,
+    13.2,
+    0.014
+   ],
+   [
+    11.6,
+    10.4,
+    0.013
+   ],
+   [
+    11.6,
+    13.2,
+    0.012
+   ],
+   [
+    4.7,
+    10.4,
+    0.012
+   ],
+   [
+    7.1,
+    7.2,
+    0.004
+   ],
+   [
+    6.0,
+    7.2,
+    0.004
+   ]
+  ],
+  "islas": 15,
+  "isla_min_mm2": 0.26425058282708397,
+  "puentes": 30,
+  "puente_largo_max": 0.6669521053380212,
+  "carpeta": "duo_der",
+  "escala": 1.0,
+  "modo_puentes": "ocultos",
+  "tetones_placa": [
+   [
+    -28.341240692138673,
+    3.3300000347455123
+   ],
+   [
+    28.328759307861326,
+    3.180000034745513
+   ]
+  ],
+  "margen_tetones": [
+   1.701558109498468,
+   1.71
+  ],
+  "necesita": 1.7,
+  "placa": "bases/placa/Premio_13_Duo_Derecho_Placa.stl",
+  "resto_base": "bases/resto_base/Premio_13_Duo_Derecho_Resto_Base.stl",
+  "segundos": 0.9
  }
 }

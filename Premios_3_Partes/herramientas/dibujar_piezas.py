@@ -114,7 +114,9 @@ def lamina(num, carpeta, nombre, titulo, escala, r, rp):
     if fig is not None:
         # ---- FIGURA
         img = DC.render([(fig, oro)], V_FIG, 640, paso_min=pm)
-        mostrar(hoja.add_subplot(gs[0, 2]), img, f"FIGURA  ·  {os.path.basename(rf)}\n(la misma de Premios_Por_Partes)")
+        en_pp = os.path.exists(os.path.join(os.path.dirname(RAIZ), "Premios_Por_Partes", "figuras", os.path.basename(rf)))
+        mostrar(hoja.add_subplot(gs[0, 2]), img, f"FIGURA  ·  {os.path.basename(rf)}\n"
+                + ("(la misma de Premios_Por_Partes)" if en_pp else "(con sus tetones debajo de los pies)"))
         img = DC.render([(fig, oro)], V_ABAJO, 640, luces=DC.LUCES_ABAJO, paso_min=pm)
         an = r["anclaje"]
         mostrar(hoja.add_subplot(gs[1, 2]), img, f"FIGURA desde abajo  ·  {an['n']} tetones Ø{an['d']} x {an['L']} mm")
@@ -138,7 +140,8 @@ def lamina(num, carpeta, nombre, titulo, escala, r, rp):
            f"Cajeado: {DB.FONDO:g} mm de hondo, {DB.HOLGURA_CAJEADO:g} mm de holgura por lado")
     if fig is not None:
         an = r["anclaje"]
-        pie += f"  ·  Agujeros de la figura: Ø{an['agujero_d']} x {an['agujero_prof']} mm (sin cambios)"
+        en_pp = os.path.exists(os.path.join(os.path.dirname(RAIZ), "Premios_Por_Partes", "figuras", os.path.basename(rf)))
+        pie += f"  ·  Agujeros de la figura: Ø{an['agujero_d']} x {an['agujero_prof']} mm" + (" (sin cambios)" if en_pp else "")
         if not r["cm_dentro_huella"]:
             pie += "  ·  FIGURA EN VOLADIZO: pegar"
     hoja.text(0.5, 0.03, pie, ha="center", fontsize=11.5)
@@ -162,17 +165,19 @@ def resumen(inf, infp):
             piezas.append((fig.translate((0, 0, max(12.0, 0.3 * (bz[5] - bz[2])))), DC.color_fijo(DC.ORO)))
         tiles.append((num, titulo, RS.render(piezas, (0.9, -1.0, 0.5), 560, paso_min=0.1 * escala)))
         print("resumen", carpeta, flush=True)
-    hoja = plt.figure(figsize=(20, 16))
+    filas = -(-(len(tiles) + 1) // 4)            # 4 por fila y un hueco más para la explicación
+    hoja = plt.figure(figsize=(20, 16 * filas / 3))
     for i, (num, titulo, img) in enumerate(tiles):
-        ax = hoja.add_subplot(3, 4, i + 1)
+        ax = hoja.add_subplot(filas, 4, i + 1)
         ax.imshow(np.clip(img, 0, 1))
         ax.set_title(f"{num:02d} · {titulo}", fontsize=13)
         ax.axis("off")
-    ax = hoja.add_subplot(3, 4, 12)
+    ax = hoja.add_subplot(filas, 4, filas * 4)
     ax.axis("off")
     ax.text(0.5, 0.5, "Cada premio en tres piezas:\n\n1. Figura dorada (con tetones)\n2. Placa dorada con las letras\n"
             "    perforadas (con 2 tetones detrás)\n3. Base negra (con agujeros\n    y el cajeado de la placa)\n\n"
-            "La figura y la placa aparecen\nseparadas para que se vea la unión.\n\n(Desaparecid@: solo placa y base,\nno tiene figura)",
+            "La figura y la placa aparecen\nseparadas para que se vea la unión.\n\n(Desaparecid@: solo placa y base,\nno tiene figura)\n\n"
+            "(Dúo del año: dos premios, izquierdo\ny derecho, que encajan por la base)",
             ha="center", va="center", fontsize=14)
     hoja.suptitle("Closet Awards 2026 · Premios en 3 partes", fontsize=22, fontweight="bold")
     hoja.tight_layout(rect=(0, 0, 1, 0.96))

@@ -1,8 +1,10 @@
 # Premios en 3 partes: figura, placa y resto de la base
 
-Aquí están los 11 premios de los Closet Awards divididos en **tres piezas que se imprimen por separado**:
+Aquí están los premios de los Closet Awards divididos en **tres piezas que se imprimen por separado**: los 11
+de siempre y los **dos del Dúo del año** (izquierdo y derecho, premios 12 y 13, que encajan por la base como
+un puzle; ver «El Dúo del año» más abajo). Cada premio tiene:
 
-1. la **figura** dorada (la misma de `Premios_Por_Partes`, sin ningún cambio),
+1. la **figura** dorada (la misma de `Premios_Por_Partes`, sin ningún cambio; las del Dúo solo están aquí),
 2. la **placa** dorada, con el logo, la raya, el título y la fecha **perforados de lado a lado**, y
 3. el **resto de la base**, en negro, con un rebaje donde encaja la placa.
 
@@ -16,11 +18,11 @@ archivo, y los premios originales siguen en `figuras/`, `lib/` y en la Release `
 
 | Carpeta | Qué contiene |
 |---|---|
-| `bases/placa/` | `Premio_NN_<Nombre>_Placa.stl`: la placa dorada de cada premio (11 archivos). |
-| `bases/resto_base/` | `Premio_NN_<Nombre>_Resto_Base.stl`: la base negra sin la placa (11 archivos). |
-| `figuras/` | `Premio_NN_<Nombre>_Figura.stl`: las figuras, copia exacta de `Premios_Por_Partes/figuras/` (10 archivos; Desaparecid@ no tiene figura). |
+| `bases/placa/` | `Premio_NN_<Nombre>_Placa.stl`: la placa dorada de cada premio (13 archivos). |
+| `bases/resto_base/` | `Premio_NN_<Nombre>_Resto_Base.stl`: la base negra sin la placa (13 archivos). |
+| `figuras/` | `Premio_NN_<Nombre>_Figura.stl`: las figuras (12 archivos): las 10 de `Premios_Por_Partes/figuras/`, copia exacta (Desaparecid@ no tiene figura), y las 2 del Dúo del año, hechas aquí con el mismo programa. |
 | `prueba_encaje/` | Pieza pequeña para probar el encaje antes de imprimir los premios (la misma que en `Premios_Por_Partes`). |
-| `imagenes/` | `00_Todos_los_premios.png` (los 11 despiezados) y una lámina por premio, `NN_<Nombre>_piezas.png`: el resto de la base, la placa por delante y por detrás, la base despiezada, la figura y el premio montado. |
+| `imagenes/` | `00_Todos_los_premios.png` (los 13 despiezados) y una lámina por premio, `NN_<Nombre>_piezas.png`: el resto de la base, la placa por delante y por detrás, la base despiezada, la figura y el premio montado. |
 | `comprobaciones/` | `NN_<Nombre>_placa_plano.png`: plano de cada placa a escala (letras, islas, puentes y tetones). `placa_detalle_letras.png`: primer plano de las letras perforadas. `informe_placas.json`: todas las medidas y comprobaciones de las placas. |
 | `herramientas/` | Los programas que han generado todo (por si hay que repetirlo). |
 
@@ -28,7 +30,9 @@ Las demás imágenes de `comprobaciones/` (`NN_<Nombre>_plano.png`, `_3d.png`, `
 `comprobaciones/informe.json` son de la etapa anterior (unión de la figura con la base, en 2 piezas) y se han
 copiado tal cual de `Premios_Por_Partes`: siguen valiendo para la figura y sus agujeros, que no cambian. Las
 rutas de bases que aparecen en `informe.json` (`bases/Premio_NN_<Nombre>_Base.stl`) son las de
-`Premios_Por_Partes`.
+`Premios_Por_Partes`. Las del Dúo (`12_Duo_Izquierdo_*`, `13_Duo_Derecho_*`) se han hecho aquí, porque el
+Dúo no está en `Premios_Por_Partes`; su base entera con los agujeros de la figura fue un paso intermedio y se
+borró después de sacar de ella la placa y el resto de la base.
 
 ## Cómo son las piezas nuevas
 
@@ -68,12 +72,34 @@ agujeros de la figura, en la cara de arriba, están **intactos**.
 | 09 | Más sabi@ | `Premio_09_Sabio_Placa.stl` | `Premio_09_Sabio_Resto_Base.stl` | `Premio_09_Sabio_Figura.stl` | 13 (26) |
 | 10 | Correa del año | `Premio_10_Correa_Placa.stl` | `Premio_10_Correa_Resto_Base.stl` | `Premio_10_Correa_Figura.stl` | 16 (32) |
 | 11 | Closet (2026 EDITION) | `Premio_11_Closet_Placa.stl` | `Premio_11_Closet_Resto_Base.stl` | `Premio_11_Closet_Figura.stl` | 9 (18) |
+| 12 | Dúo del año (izquierdo) | `Premio_12_Duo_Izquierdo_Placa.stl` | `Premio_12_Duo_Izquierdo_Resto_Base.stl` | `Premio_12_Duo_Izquierdo_Figura.stl` | 15 (30) |
+| 13 | Dúo del año (derecho) | `Premio_13_Duo_Derecho_Placa.stl` | `Premio_13_Duo_Derecho_Resto_Base.stl` | `Premio_13_Duo_Derecho_Figura.stl` | 15 (30) |
 
-En total: **11 placas, 11 restos de base y 10 figuras**. Desaparecid@ queda en 2 piezas (placa y resto de la
+En total: **13 placas, 13 restos de base y 12 figuras**. Desaparecid@ queda en 2 piezas (placa y resto de la
 base) porque no tiene figura. En Boca suelta, el hueco de arriba de la «B» solo tiene sitio para un puente.
 
 Medidas: la placa mide 60,6 × 17,2 mm, medida sobre la cara inclinada (84,8 × 24,1 en el MVP) y el resto de la base, 70 × 40 × 27 mm (98 × 56
-× 37,8 en el MVP), como la base original. La unión de cada figura con la base (tetones, agujeros, holguras) es
+× 37,8 en el MVP), como la base original. En el Dúo, el resto de la base del izquierdo mide 81 × 40 × 27 mm
+(lleva el saliente del encaje) y el del derecho 70 × 40 × 27 (lleva la ranura).
+
+## El Dúo del año (premios 12 y 13)
+
+Son **dos premios** (uno para cada miembro del dúo) que se ponen uno al lado del otro y **encajan por la
+base como dos piezas de puzle**. Cada uno se divide igual que los demás, en figura, placa y resto de la base:
+
+- **Resto de la base**: el del **izquierdo** lleva el **saliente** del encaje (un cilindro con cuello, de arriba
+  abajo, en su lado derecho) y el del **derecho**, la **ranura** donde entra. El encaje no se ha tocado: sigue
+  con 0,2 mm de holgura por lado, como en el premio original. El saliente llega 0,01 mm más arriba que la cara
+  de arriba de la base: esa lámina se queda en la base (no en la figura).
+- **Placa**: la misma de los demás premios («Dúo del año» y la fecha), con 15 islas y 30 puentes ocultos.
+- **Figura**: cada personaje se apoya en sus dos zapatillas, así que lleva **un tetón en cada pie**, como el MVP:
+  2 tetones de Ø 2,4 × 5 mm, a 15,5 mm (izquierdo) y 16,7 mm (derecho) uno de otro, y en la base dos agujeros
+  de Ø 2,7 × 5,6 mm. La boca de cada agujero queda tapada por la zapatilla (0,8 mm de margen) y a más de 3 mm
+  de la ranura del encaje. El centro de masas de cada figura cae entre sus dos pies: se sostienen solas, pero
+  pégalas igual (una gota de pegamento en cada agujero).
+
+Los planos de la unión de cada figura con su base, la vista 3D y la placa están en `comprobaciones/12_Duo_*` y
+`comprobaciones/13_Duo_*`. La unión de cada figura con la base (tetones, agujeros, holguras) es
 la misma de `Premios_Por_Partes`: está explicada en su `LEEME.md`.
 
 ## Paso 1. Imprime primero la prueba de encaje (muy recomendable)
@@ -106,7 +132,8 @@ La placa es fina (1,2 mm) y lleva los tetones detrás, así que **no se imprime 
 ## Paso 4. Imprimir la figura
 
 Igual que en `Premios_Por_Partes` (ver su `LEEME.md`, «Paso 3»): de pie, como está, subida 3-5 mm y con
-soportes automáticos, idealmente solo en la cara plana de abajo y en las puntas de los tetones.
+soportes automáticos, idealmente solo en la cara plana de abajo y en las puntas de los tetones. En las figuras
+del Dúo, deja que el laminador ponga también soportes bajo las manos y el brazo levantado.
 
 ## Paso 5. Pintar y montar
 
@@ -124,6 +151,9 @@ soportes automáticos, idealmente solo en la cara plana de abajo y en las puntas
    o epoxi) en cada agujero antes de meterla; poca, para que no se salga por las letras.
 5. **Montar la figura**: igual que en `Premios_Por_Partes` (tetones en sus agujeros, una gota de pegamento en
    cada uno). **Deja en visto** y **Boca suelta** hay que pegarlas siempre (están en voladizo).
+6. **Dúo del año**: monta los dos premios por separado (placa y figura en cada uno). Para juntarlos, pon el
+   izquierdo sobre la mesa y **baja el derecho desde arriba** de modo que su ranura entre en el saliente del
+   izquierdo. No lleva pegamento: así se pueden separar para dar cada premio a su ganador.
 
 > Los tres archivos de cada premio conservan la posición del premio original: si los abres a la vez, aparecen
 > montados. Para imprimir, colócalos por separado (el laminador baja cada pieza a la bandeja).
@@ -156,6 +186,23 @@ python Premios_3_Partes/herramientas/dividir_bases.py --origen Premios_3_Partes
 `--solo mvp,correa` rehace solo esos premios. `--puentes visibles` hace los puentes de lado a lado, como en las
 plantillas de rotular, en vez de escondidos.
 
+- **Dúo del año** (cualquiera de las dos holguras): no está en `Premios_Por_Partes`, así que el primer comando
+  de arriba se lo salta (lo avisa). Se rehace desde sus premios completos, `premio_duo_izq.stl` y
+  `premio_duo_der.stl` (salen de `figuras/duo/premio_izq.scad` y `premio_der.scad` con
+  `herramientas\vistas.ps1 ... -Stl`, en `salida\stl\`):
+
+```
+python Premios_3_Partes/herramientas/separar_premios.py --origen salida/stl --solo duo_izq,duo_der --holgura 0.15
+python Premios_3_Partes/herramientas/dividir_bases.py --origen Premios_3_Partes --solo duo_izq,duo_der --holgura 0.15
+python Premios_3_Partes/herramientas/dibujar_comprobaciones.py --solo duo_izq,duo_der
+python Premios_3_Partes/herramientas/dibujar_placas.py --solo duo_izq,duo_der
+python Premios_3_Partes/herramientas/dibujar_piezas.py --solo duo_izq,duo_der
+python Premios_3_Partes/herramientas/dibujar_piezas.py --resumen
+```
+
+  (cambia los 0.15 por la holgura que quieras) y después se borran sus bases enteras
+  (`Premios_3_Partes/bases/Premio_12_Duo_Izquierdo_Base.stl` y `Premio_13_Duo_Derecho_Base.stl`).
+
 ## Cómo se ha hecho y qué se ha comprobado
 
 **División.** Se parte de la base de cada premio de `Premios_Por_Partes` (que es la del premio original con los
@@ -165,10 +212,13 @@ placa, sale el **dibujo exacto** de la placa (contorno y letras): su contorno co
 `lib/base_premio.scad` con un error de 0,0001 mm². La placa nueva es ese dibujo con el grosor de la placa más
 0,7 mm hacia dentro, los puentes y los tetones; el resto de la base es la base menos el rebaje y los dos agujeros.
 
-**Comprobaciones hechas en los 11 premios** (resultados en `comprobaciones/informe_placas.json`):
+**Comprobaciones hechas en los 13 premios** (resultados en `comprobaciones/informe_placas.json`):
 
-1. **Tres piezas por premio** en sus carpetas (Desaparecid@: placa y resto de la base). Las 10 figuras son
-   idénticas, byte a byte, a las de `Premios_Por_Partes`.
+1. **Tres piezas por premio** en sus carpetas (Desaparecid@: placa y resto de la base). Las 10 figuras de los
+   11 premios de siempre son idénticas, byte a byte, a las de `Premios_Por_Partes`. Las 2 del Dúo pasan las
+   mismas comprobaciones que allí (`comprobaciones/informe.json`): figura y base en una pieza cada una, sin
+   choques al montarlas, holgura medida 0,15 mm, ningún tetón asoma fuera de la figura y nada cambia fuera de
+   los agujeros tapados.
 2. **Cada archivo es una sola pieza cerrada**, sin aristas defectuosas (`herramientas/revisar_stl.py`).
 3. **Placa idéntica por delante**: la parte que asoma por delante de la cara de la base coincide con la placa
    original (diferencia 0,0000 mm³).
@@ -189,6 +239,12 @@ placa, sale el **dibujo exacto** de la placa (contorno y letras): su contorno co
    grabadas: entre 0,5 y 2 mm³ por premio, todo dentro de las letras.
 10. **Los originales no se han tocado**: todos los archivos de `Premios_Por_Partes` tienen la misma huella (md5)
     que antes de empezar.
+11. **Dúo del año**: las tres piezas de cada uno, montadas, comparadas con su premio completo
+    (`premio_duo_izq.stl` / `premio_duo_der.stl`): por delante de la cara de la base y por encima de ella no
+    sobra ni falta nada. Las piezas de los dos premios, puestos uno junto al otro, no chocan, y el encaje entre
+    los dos restos de base mantiene 0,2 mm de holgura en toda su altura. Al añadir el Dúo a las herramientas,
+    las placas y los restos de base de los otros 11 premios se han vuelto a generar y salen idénticos byte a
+    byte.
 
 **Puntos delicados (ya estaban en el diseño original).** Algunos trocitos de oro del dibujo de la placa miden
 menos de 0,4 mm (el mínimo recomendado): sobre todo la isla de dentro del hueco de arriba del **8** de la fecha
