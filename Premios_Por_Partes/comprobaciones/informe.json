@@ -1,0 +1,932 @@
+{
+ "mvp": {
+  "carpeta": "mvp",
+  "titulo": "MVP del Año",
+  "escala": 1.4,
+  "base": "bases/Premio_01_MVP_Base.stl",
+  "figura": "figuras/Premio_01_MVP_Figura.stl",
+  "sin_figura": false,
+  "z_corte": 37.7859992980957,
+  "anclaje": {
+   "modo": "polo",
+   "n": 2,
+   "d": 2.4,
+   "L": 5.0,
+   "agujero_d": 2.7,
+   "agujero_prof": 5.6,
+   "holgura": 0.15,
+   "chaflan_boca": 0.25,
+   "posiciones": [
+    [
+     -15.74,
+     -4.389
+    ],
+    [
+     15.762,
+     -4.468
+    ]
+   ]
+  },
+  "huella": {
+   "islas": 2,
+   "area": 109.8,
+   "bbox": [
+    -18.36,
+    -8.55,
+    18.36,
+    5.33
+   ]
+  },
+  "margen_boca_min": 0.799,
+  "agujeros_tapados": true,
+  "separacion": 31.5,
+  "pared_entre_agujeros": 28.3,
+  "pared_base_min": 12.68,
+  "figura_piezas": 1,
+  "figura_genus": 3,
+  "figura_genus_original": 3,
+  "base_piezas": 1,
+  "base_genus": 0,
+  "figura_vol": 21445.7,
+  "base_vol": 158671.87,
+  "original_vol": 180137.6,
+  "figura_bbox": [
+   -32.565,
+   -9.01,
+   32.787,
+   28.318,
+   9.314,
+   183.547
+  ],
+  "base_bbox": [
+   -49.0,
+   -28.0,
+   0.0,
+   49.0,
+   28.0,
+   37.786
+  ],
+  "choque_montaje": 0.0,
+  "sobra_vs_original": 0.0,
+  "falta_vs_original": 20.0354,
+  "falta_esperada": 20.0355,
+  "falta_fuera_de_agujeros": 0.0937,
+  "lamina_1micra": 0.1098,
+  "teton_asoma": 0.0,
+  "centro_masas": [
+   -1.57,
+   1.56,
+   111.75
+  ],
+  "cm_dentro_huella": true,
+  "cm_margen": 3.78,
+  "holgura_medida": [
+   0.1496,
+   0.1496
+  ],
+  "figura_vertices_simplificados": 23,
+  "figura_desviacion_max_um": 0.0103,
+  "base_vertices_simplificados": 4930,
+  "base_desviacion_max_um": 0.0052,
+  "segundos": 20.7
+ },
+ "suertudo": {
+  "carpeta": "suertudo",
+  "titulo": "Más suertud@",
+  "escala": 1.0,
+  "base": "bases/Premio_02_Suertudo_Base.stl",
+  "figura": "figuras/Premio_02_Suertudo_Figura.stl",
+  "sin_figura": false,
+  "z_corte": 26.989999771118164,
+  "anclaje": {
+   "modo": "par",
+   "n": 2,
+   "d": 2.0,
+   "L": 4.0,
+   "agujero_d": 2.3,
+   "agujero_prof": 4.6,
+   "holgura": 0.15,
+   "chaflan_boca": 0.25,
+   "posiciones": [
+    [
+     2.77,
+     -0.842
+    ],
+    [
+     -1.27,
+     -0.582
+    ]
+   ]
+  },
+  "huella": {
+   "islas": 1,
+   "area": 55.96,
+   "bbox": [
+    -3.47,
+    -4.92,
+    4.97,
+    3.52
+   ]
+  },
+  "margen_boca_min": 0.796,
+  "agujeros_tapados": true,
+  "separacion": 4.05,
+  "pared_entre_agujeros": 1.25,
+  "pared_base_min": 11.15,
+  "figura_piezas": 1,
+  "figura_genus": 0,
+  "figura_genus_original": 0,
+  "base_piezas": 1,
+  "base_genus": 0,
+  "figura_vol": 5607.56,
+  "base_vol": 57818.78,
+  "original_vol": 63440.36,
+  "figura_bbox": [
+   -23.613,
+   -6.12,
+   22.991,
+   23.685,
+   6.088,
+   80.854
+  ],
+  "base_bbox": [
+   -35.0,
+   -20.0,
+   0.0,
+   35.0,
+   20.0,
+   26.99
+  ],
+  "choque_montaje": 0.0,
+  "sobra_vs_original": 0.0,
+  "falta_vs_original": 14.0184,
+  "falta_esperada": 14.0184,
+  "falta_fuera_de_agujeros": 0.0436,
+  "lamina_1micra": 0.056,
+  "teton_asoma": 0.0,
+  "centro_masas": [
+   0.52,
+   -0.2,
+   56.78
+  ],
+  "cm_dentro_huella": true,
+  "cm_margen": 3.67,
+  "holgura_medida": [
+   0.1497,
+   0.1497
+  ],
+  "figura_vertices_simplificados": 36,
+  "figura_desviacion_max_um": 0.0057,
+  "base_vertices_simplificados": 5446,
+  "base_desviacion_max_um": 0.0041,
+  "segundos": 17.5
+ },
+ "gracioso": {
+  "carpeta": "gracioso",
+  "titulo": "Más gracios@",
+  "escala": 1.0,
+  "base": "bases/Premio_03_Gracioso_Base.stl",
+  "figura": "figuras/Premio_03_Gracioso_Figura.stl",
+  "sin_figura": false,
+  "z_corte": 26.989999771118164,
+  "anclaje": {
+   "modo": "par",
+   "n": 2,
+   "d": 3.5,
+   "L": 5.0,
+   "agujero_d": 3.8,
+   "agujero_prof": 5.6,
+   "holgura": 0.15,
+   "chaflan_boca": 0.35,
+   "posiciones": [
+    [
+     -8.614,
+     -0.971
+    ],
+    [
+     8.606,
+     -0.971
+    ]
+   ]
+  },
+  "huella": {
+   "islas": 1,
+   "area": 257.84,
+   "bbox": [
+    -13.47,
+    -6.93,
+    13.47,
+    5.0
+   ]
+  },
+  "margen_boca_min": 2.096,
+  "agujeros_tapados": true,
+  "separacion": 17.22,
+  "pared_entre_agujeros": 12.72,
+  "pared_base_min": 10.17,
+  "figura_piezas": 1,
+  "figura_genus": 0,
+  "figura_genus_original": 0,
+  "base_piezas": 1,
+  "base_genus": 0,
+  "figura_vol": 21908.51,
+  "base_vol": 57726.91,
+  "original_vol": 79668.56,
+  "figura_bbox": [
+   -23.455,
+   -8.672,
+   21.991,
+   23.455,
+   9.046,
+   71.166
+  ],
+  "base_bbox": [
+   -35.0,
+   -20.0,
+   0.0,
+   35.0,
+   20.0,
+   26.99
+  ],
+  "choque_montaje": 0.0,
+  "sobra_vs_original": 0.0,
+  "falta_vs_original": 33.1441,
+  "falta_esperada": 33.1443,
+  "falta_fuera_de_agujeros": 0.2259,
+  "lamina_1micra": 0.2578,
+  "teton_asoma": 0.0,
+  "centro_masas": [
+   -0.0,
+   0.63,
+   48.24
+  ],
+  "cm_dentro_huella": true,
+  "cm_margen": 4.37,
+  "holgura_medida": [
+   0.1494,
+   0.1494
+  ],
+  "figura_vertices_simplificados": 654,
+  "figura_desviacion_max_um": 0.008,
+  "base_vertices_simplificados": 5603,
+  "base_desviacion_max_um": 0.0038,
+  "segundos": 24.8
+ },
+ "dormilon": {
+  "carpeta": "dormilon",
+  "titulo": "Dormid@ en llamada",
+  "escala": 1.0,
+  "base": "bases/Premio_04_Dormilon_Base.stl",
+  "figura": "figuras/Premio_04_Dormilon_Figura.stl",
+  "sin_figura": false,
+  "z_corte": 26.989999771118164,
+  "anclaje": {
+   "modo": "fijo",
+   "n": 2,
+   "d": 3.5,
+   "L": 5.0,
+   "agujero_d": 3.8,
+   "agujero_prof": 5.6,
+   "holgura": 0.15,
+   "chaflan_boca": 0.35,
+   "posiciones": [
+    [
+     -16.0,
+     0.0
+    ],
+    [
+     16.0,
+     0.0
+    ]
+   ]
+  },
+  "huella": {
+   "islas": 1,
+   "area": 919.81,
+   "bbox": [
+    -23.91,
+    -10.37,
+    23.89,
+    10.37
+   ]
+  },
+  "margen_boca_min": 5.642,
+  "agujeros_tapados": true,
+  "separacion": 32.0,
+  "pared_entre_agujeros": 27.5,
+  "pared_base_min": 10.14,
+  "figura_piezas": 1,
+  "figura_genus": 0,
+  "figura_genus_original": 0,
+  "base_piezas": 1,
+  "base_genus": 0,
+  "figura_vol": 11597.09,
+  "base_vol": 57711.05,
+  "original_vol": 69341.94,
+  "figura_bbox": [
+   -24.851,
+   -11.002,
+   21.991,
+   24.851,
+   11.002,
+   52.15
+  ],
+  "base_bbox": [
+   -35.0,
+   -20.0,
+   0.0,
+   35.0,
+   20.0,
+   26.99
+  ],
+  "choque_montaje": 0.0,
+  "sobra_vs_original": 0.000181,
+  "falta_vs_original": 33.8063,
+  "falta_esperada": 33.8062,
+  "falta_fuera_de_agujeros": 0.8879,
+  "lamina_1micra": 0.9198,
+  "teton_asoma": 0.0,
+  "centro_masas": [
+   -1.17,
+   0.07,
+   33.69
+  ],
+  "cm_dentro_huella": true,
+  "cm_margen": 10.3,
+  "holgura_medida": [
+   0.1494,
+   0.1494
+  ],
+  "figura_vertices_simplificados": 112829,
+  "figura_desviacion_max_um": 0.094,
+  "base_vertices_simplificados": 5814,
+  "base_desviacion_max_um": 0.0041,
+  "segundos": 16.2
+ },
+ "deja_en_visto": {
+  "carpeta": "deja_en_visto",
+  "titulo": "Deja en visto",
+  "escala": 1.0,
+  "base": "bases/Premio_05_Deja_en_visto_Base.stl",
+  "figura": "figuras/Premio_05_Deja_en_visto_Figura.stl",
+  "sin_figura": false,
+  "z_corte": 26.989999771118164,
+  "anclaje": {
+   "modo": "par",
+   "n": 2,
+   "d": 3.0,
+   "L": 6.0,
+   "agujero_d": 3.3,
+   "agujero_prof": 6.6,
+   "holgura": 0.15,
+   "chaflan_boca": 0.3,
+   "posiciones": [
+    [
+     -17.723,
+     1.563
+    ],
+    [
+     -10.903,
+     1.243
+    ]
+   ]
+  },
+  "huella": {
+   "islas": 1,
+   "area": 82.46,
+   "bbox": [
+    -20.48,
+    -2.36,
+    -8.15,
+    5.06
+   ]
+  },
+  "margen_boca_min": 0.799,
+  "agujeros_tapados": true,
+  "separacion": 6.83,
+  "pared_entre_agujeros": 2.93,
+  "pared_base_min": 8.72,
+  "figura_piezas": 1,
+  "figura_genus": 0,
+  "figura_genus_original": 0,
+  "base_piezas": 1,
+  "base_genus": 0,
+  "figura_vol": 7739.56,
+  "base_vol": 57739.66,
+  "original_vol": 65508.9,
+  "figura_bbox": [
+   -21.383,
+   -5.25,
+   20.991,
+   21.375,
+   5.728,
+   57.583
+  ],
+  "base_bbox": [
+   -35.0,
+   -20.0,
+   0.0,
+   35.0,
+   20.0,
+   26.99
+  ],
+  "choque_montaje": 0.0,
+  "sobra_vs_original": 2.9e-05,
+  "falta_vs_original": 29.6794,
+  "falta_esperada": 29.6794,
+  "falta_fuera_de_agujeros": 0.0586,
+  "lamina_1micra": 0.0825,
+  "teton_asoma": 0.0,
+  "centro_masas": [
+   -1.08,
+   0.9,
+   44.37
+  ],
+  "cm_dentro_huella": false,
+  "cm_margen": -7.07,
+  "holgura_medida": [
+   0.1495,
+   0.1495
+  ],
+  "figura_vertices_simplificados": 31413,
+  "figura_desviacion_max_um": 0.0594,
+  "base_vertices_simplificados": 5112,
+  "base_desviacion_max_um": 0.0041,
+  "segundos": 16.4
+ },
+ "desaparecido": {
+  "carpeta": "desaparecido",
+  "titulo": "Desaparecid@",
+  "escala": 1.0,
+  "base": "bases/Premio_06_Desaparecido_Base.stl",
+  "figura": null,
+  "sin_figura": true,
+  "base_piezas": 1,
+  "base_genus": 0,
+  "base_vol": 57856.10716448575,
+  "base_bbox": [
+   -35.0,
+   -20.0,
+   0.0,
+   35.0,
+   20.0,
+   26.99
+  ],
+  "identica_al_original": true
+ },
+ "siempre_tarde": {
+  "carpeta": "siempre_tarde",
+  "titulo": "Siempre tarde",
+  "escala": 1.0,
+  "base": "bases/Premio_07_Siempre_tarde_Base.stl",
+  "figura": "figuras/Premio_07_Siempre_tarde_Figura.stl",
+  "sin_figura": false,
+  "z_corte": 26.989999771118164,
+  "anclaje": {
+   "modo": "polo",
+   "n": 2,
+   "d": 3.0,
+   "L": 5.0,
+   "agujero_d": 3.3,
+   "agujero_prof": 5.6,
+   "holgura": 0.15,
+   "chaflan_boca": 0.3,
+   "posiciones": [
+    [
+     12.724,
+     0.074
+    ],
+    [
+     -13.149,
+     0.154
+    ]
+   ]
+  },
+  "huella": {
+   "islas": 2,
+   "area": 103.27,
+   "bbox": [
+    -16.47,
+    -4.59,
+    16.06,
+    5.19
+   ]
+  },
+  "margen_boca_min": 1.364,
+  "agujeros_tapados": true,
+  "separacion": 25.87,
+  "pared_entre_agujeros": 21.97,
+  "pared_base_min": 11.29,
+  "figura_piezas": 1,
+  "figura_genus": 0,
+  "figura_genus_original": 0,
+  "base_piezas": 1,
+  "base_genus": 0,
+  "figura_vol": 10224.1,
+  "base_vol": 57763.47,
+  "original_vol": 68014.3,
+  "figura_bbox": [
+   -16.584,
+   -7.484,
+   21.991,
+   17.986,
+   7.3,
+   66.531
+  ],
+  "base_bbox": [
+   -35.0,
+   -20.0,
+   0.0,
+   35.0,
+   20.0,
+   26.99
+  ],
+  "choque_montaje": 0.0,
+  "sobra_vs_original": 6.4e-05,
+  "falta_vs_original": 26.7325,
+  "falta_esperada": 26.7326,
+  "falta_fuera_de_agujeros": 0.0793,
+  "lamina_1micra": 0.1033,
+  "teton_asoma": 0.0,
+  "centro_masas": [
+   0.1,
+   0.26,
+   47.34
+  ],
+  "cm_dentro_huella": true,
+  "cm_margen": 4.85,
+  "holgura_medida": [
+   0.1495,
+   0.1495
+  ],
+  "figura_vertices_simplificados": 45636,
+  "figura_desviacion_max_um": 0.0289,
+  "base_vertices_simplificados": 5419,
+  "base_desviacion_max_um": 0.0041,
+  "segundos": 28.9
+ },
+ "boca_suelta": {
+  "carpeta": "boca_suelta",
+  "titulo": "Boca suelta",
+  "escala": 1.0,
+  "base": "bases/Premio_08_Boca_suelta_Base.stl",
+  "figura": "figuras/Premio_08_Boca_suelta_Figura.stl",
+  "sin_figura": false,
+  "z_corte": 26.989999771118164,
+  "anclaje": {
+   "modo": "par",
+   "n": 2,
+   "d": 2.5,
+   "L": 6.0,
+   "agujero_d": 2.8,
+   "agujero_prof": 6.6,
+   "holgura": 0.15,
+   "chaflan_boca": 0.3,
+   "posiciones": [
+    [
+     -16.413,
+     3.307
+    ],
+    [
+     -20.133,
+     -0.093
+    ]
+   ]
+  },
+  "huella": {
+   "islas": 1,
+   "area": 70.98,
+   "bbox": [
+    -22.95,
+    -2.59,
+    -13.48,
+    5.79
+   ]
+  },
+  "margen_boca_min": 0.786,
+  "agujeros_tapados": true,
+  "separacion": 5.04,
+  "pared_entre_agujeros": 1.64,
+  "pared_base_min": 6.56,
+  "figura_piezas": 1,
+  "figura_genus": 0,
+  "figura_genus_original": 0,
+  "base_piezas": 1,
+  "base_genus": 0,
+  "figura_vol": 13983.57,
+  "base_vol": 57765.45,
+  "original_vol": 71772.75,
+  "figura_bbox": [
+   -23.175,
+   -6.202,
+   20.991,
+   23.175,
+   6.731,
+   69.575
+  ],
+  "base_bbox": [
+   -35.0,
+   -20.0,
+   0.0,
+   35.0,
+   20.0,
+   26.99
+  ],
+  "choque_montaje": 0.0,
+  "sobra_vs_original": 1e-05,
+  "falta_vs_original": 23.7256,
+  "falta_esperada": 23.7256,
+  "falta_fuera_de_agujeros": 0.0528,
+  "lamina_1micra": 0.071,
+  "teton_asoma": 0.0,
+  "centro_masas": [
+   -0.87,
+   0.99,
+   51.41
+  ],
+  "cm_dentro_huella": false,
+  "cm_margen": -12.63,
+  "holgura_medida": [
+   0.1496,
+   0.1496
+  ],
+  "figura_vertices_simplificados": 51063,
+  "figura_desviacion_max_um": 0.0562,
+  "base_vertices_simplificados": 5244,
+  "base_desviacion_max_um": 0.0038,
+  "segundos": 24.5
+ },
+ "sabio": {
+  "carpeta": "sabio",
+  "titulo": "Más sabi@",
+  "escala": 1.0,
+  "base": "bases/Premio_09_Sabio_Base.stl",
+  "figura": "figuras/Premio_09_Sabio_Figura.stl",
+  "sin_figura": false,
+  "z_corte": 26.989999771118164,
+  "anclaje": {
+   "modo": "par",
+   "n": 2,
+   "d": 3.0,
+   "L": 5.0,
+   "agujero_d": 3.3,
+   "agujero_prof": 5.6,
+   "holgura": 0.15,
+   "chaflan_boca": 0.35,
+   "posiciones": [
+    [
+     -3.637,
+     2.627
+    ],
+    [
+     3.643,
+     2.647
+    ]
+   ]
+  },
+  "huella": {
+   "islas": 1,
+   "area": 161.54,
+   "bbox": [
+    -7.18,
+    -5.29,
+    7.18,
+    9.79
+   ]
+  },
+  "margen_boca_min": 1.501,
+  "agujeros_tapados": true,
+  "separacion": 7.28,
+  "pared_entre_agujeros": 3.28,
+  "pared_base_min": 8.75,
+  "figura_piezas": 1,
+  "figura_genus": 0,
+  "figura_genus_original": 0,
+  "base_piezas": 1,
+  "base_genus": 0,
+  "figura_vol": 12972.67,
+  "base_vol": 57742.14,
+  "original_vol": 70741.88,
+  "figura_bbox": [
+   -13.449,
+   -10.94,
+   21.991,
+   13.449,
+   10.896,
+   73.018
+  ],
+  "base_bbox": [
+   -35.0,
+   -20.0,
+   0.0,
+   35.0,
+   20.0,
+   26.99
+  ],
+  "choque_montaje": 0.0,
+  "sobra_vs_original": 0.0,
+  "falta_vs_original": 27.0688,
+  "falta_esperada": 27.0691,
+  "falta_fuera_de_agujeros": 0.1362,
+  "lamina_1micra": 0.1615,
+  "teton_asoma": 0.0,
+  "centro_masas": [
+   -0.0,
+   2.0,
+   49.08
+  ],
+  "cm_dentro_huella": true,
+  "cm_margen": 6.88,
+  "holgura_medida": [
+   0.1495,
+   0.1495
+  ],
+  "figura_vertices_simplificados": 7033,
+  "figura_desviacion_max_um": 0.0101,
+  "base_vertices_simplificados": 5160,
+  "base_desviacion_max_um": 0.0038,
+  "segundos": 26.2
+ },
+ "correa": {
+  "carpeta": "correa",
+  "titulo": "Correa del año",
+  "escala": 1.0,
+  "base": "bases/Premio_10_Correa_Base.stl",
+  "figura": "figuras/Premio_10_Correa_Figura.stl",
+  "sin_figura": false,
+  "z_corte": 26.989999771118164,
+  "anclaje": {
+   "modo": "par",
+   "n": 2,
+   "d": 3.0,
+   "L": 5.0,
+   "agujero_d": 3.3,
+   "agujero_prof": 5.6,
+   "holgura": 0.15,
+   "chaflan_boca": 0.35,
+   "posiciones": [
+    [
+     -2.395,
+     -4.24
+    ],
+    [
+     -15.655,
+     5.48
+    ]
+   ]
+  },
+  "huella": {
+   "islas": 1,
+   "area": 422.08,
+   "bbox": [
+    -19.92,
+    -9.96,
+    21.02,
+    9.49
+   ]
+  },
+  "margen_boca_min": 1.499,
+  "agujeros_tapados": true,
+  "separacion": 16.44,
+  "pared_entre_agujeros": 12.44,
+  "pared_base_min": 5.91,
+  "figura_piezas": 1,
+  "figura_genus": 1,
+  "figura_genus_original": 1,
+  "base_piezas": 1,
+  "base_genus": 0,
+  "figura_vol": 11075.87,
+  "base_vol": 57765.38,
+  "original_vol": 68868.59,
+  "figura_bbox": [
+   -20.893,
+   -10.91,
+   21.991,
+   21.02,
+   11.018,
+   67.939
+  ],
+  "base_bbox": [
+   -35.0,
+   -20.0,
+   0.0,
+   35.0,
+   20.0,
+   26.99
+  ],
+  "choque_montaje": 0.0,
+  "sobra_vs_original": 1.5e-05,
+  "falta_vs_original": 27.3293,
+  "falta_esperada": 27.3296,
+  "falta_fuera_de_agujeros": 0.3967,
+  "lamina_1micra": 0.4221,
+  "teton_asoma": 0.0,
+  "centro_masas": [
+   -6.9,
+   0.72,
+   46.06
+  ],
+  "cm_dentro_huella": true,
+  "cm_margen": 7.21,
+  "holgura_medida": [
+   0.1495,
+   0.1495
+  ],
+  "figura_vertices_simplificados": 8531,
+  "figura_desviacion_max_um": 0.0163,
+  "base_vertices_simplificados": 5575,
+  "base_desviacion_max_um": 0.0038,
+  "segundos": 40.7
+ },
+ "closet": {
+  "carpeta": "closet",
+  "titulo": "2026 EDITION (Closet)",
+  "escala": 1.0,
+  "base": "bases/Premio_11_Closet_Base.stl",
+  "figura": "figuras/Premio_11_Closet_Figura.stl",
+  "sin_figura": false,
+  "z_corte": 26.989999771118164,
+  "anclaje": {
+   "modo": "fijo",
+   "n": 2,
+   "d": 3.5,
+   "L": 5.0,
+   "agujero_d": 3.8,
+   "agujero_prof": 5.6,
+   "holgura": 0.15,
+   "chaflan_boca": 0.35,
+   "posiciones": [
+    [
+     -10.0,
+     0.0
+    ],
+    [
+     10.0,
+     0.0
+    ]
+   ]
+  },
+  "huella": {
+   "islas": 1,
+   "area": 468.9,
+   "bbox": [
+    -14.9,
+    -7.9,
+    14.9,
+    7.9
+   ]
+  },
+  "margen_boca_min": 2.65,
+  "agujeros_tapados": true,
+  "separacion": 20.0,
+  "pared_entre_agujeros": 15.5,
+  "pared_base_min": 11.14,
+  "figura_piezas": 1,
+  "figura_genus": 0,
+  "figura_genus_original": 0,
+  "base_piezas": 1,
+  "base_genus": 0,
+  "figura_vol": 21369.64,
+  "base_vol": 57740.59,
+  "original_vol": 79143.59,
+  "figura_bbox": [
+   -15.4,
+   -8.496,
+   21.991,
+   15.4,
+   8.4,
+   78.8
+  ],
+  "base_bbox": [
+   -35.0,
+   -20.0,
+   0.0,
+   35.0,
+   20.0,
+   26.99
+  ],
+  "choque_montaje": 0.0,
+  "sobra_vs_original": 0.0,
+  "falta_vs_original": 33.3551,
+  "falta_esperada": 33.3553,
+  "falta_fuera_de_agujeros": 0.4369,
+  "lamina_1micra": 0.4689,
+  "teton_asoma": 0.0,
+  "centro_masas": [
+   0.0,
+   -0.14,
+   53.09
+  ],
+  "cm_dentro_huella": true,
+  "cm_margen": 7.76,
+  "holgura_medida": [
+   0.1494,
+   0.1494
+  ],
+  "figura_vertices_simplificados": 64,
+  "figura_desviacion_max_um": 0.0048,
+  "base_vertices_simplificados": 3495,
+  "base_desviacion_max_um": 0.0041,
+  "segundos": 0.7
+ }
+}
