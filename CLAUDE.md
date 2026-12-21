@@ -86,6 +86,10 @@
   Vista para enseñar los premios (la pidió el usuario): frontal_alta = de frente, algo elevada y girada
   a la derecha; espalda_alta es la misma por detrás. Primer plano de la placa: placa.
   Figuras hechas en OpenSCAD (caras planas): añadir -Facetas.
+  Fotos en gris tipo arcilla (para revisar formas sin los reflejos del oro): -Gris. Variables de la escena:
+  -Definir "QUE=1;SEP=30" (solo números: el texto entre comillas rompe la llamada a OpenSCAD).
+  Vistas cabeza / cabeza_der / cabeza_izq: primer plano del punto más alto (no sirven si una mano
+  queda por encima de la cabeza).
   → salida/previews/<n>_vN_oro_<vista>.png. Las piezas de la base para las fotos salen de premio.scad
   con PARTE = "negro" | "placa" | "texto" (lib/partes_render.scad; no modifica la base).
 
@@ -298,3 +302,30 @@
   doble: lomo casi de tubo (hombro ~ medio grosor), trazo >= 2,5-2,8 mm y relieve ~2,2 mm.
 - Antes de esculpir, dibujar el plano 2D (--plano) y medir huecos entre símbolos (>= 1,5 mm) y
   distancia al borde: ahorra iteraciones de malla y fotos.
+
+### Dúo del año v4 (dos premios que encajan como un puzle; excepción: ropa y manos con dedos)
+- Son DOS premios, cada uno con su STL (premio_duo_izq.stl / premio_duo_der.stl); nunca se unen en uno.
+  La base es base_duo(titulo, fecha, lado) de lib/base_premio.scad: lado = 1 el izquierdo (saliente del
+  encaje en su lado derecho, x = +35), lado = -1 el derecho (ranura vertical pasante: círculo r 5,45 en
+  x = -29,25 + cuello de ± 3,2 en y). escena_vN.scad monta los dos juntos solo para fotos (QUE = 0 los dos,
+  1 izquierdo, -1 derecho; SEP = separación) y lib/partes_render.scad tiene partes_render_duo().
+- El usuario rechazó la v1-v2 (pelo, poses de presentar y señalar) y aprobó la v3: los dos a punto de
+  hacer un «dap up» (foto figuras/duo/refs/referencia_dap_up.png), calvos y sin cara. Izquierdo casi de
+  perfil, mano derecha abierta con la palma arriba a la altura de la cintura; derecho echado hacia delante
+  con la cabeza baja (se ríe) y la mano derecha por encima de la cabeza, palma abajo. «No hagas un espejo
+  horizontal»: cada figura con su propia pose. La mano derecha del de la derecha NO señala.
+- Pelo: de pinchos (secciones n = 1,5) parecía dedos o una corona; casquete redondo, un casco con visera.
+  Por eso son calvos. La cabeza lisa del MVP sirve tal cual (las cejas y pómulos con elipsoides abultan).
+- Cuerpos con barridos (eje curvo + sección superelipse que cambia a lo largo) y la ropa como capas
+  aparte: la camiseta empieza en el bajo con canto redondeado y la manga se corta en su final. Hacer el
+  bajo restando campos dejó dientes de sierra.
+- Las figuras se escriben mirando a +X y la derecha se refleja (x -> -x) al final. Las dos van acercadas
+  11 mm a la unión para que las manos se encuentren (quedan a 9,4 mm entre sí).
+- Rendijas de resina típicas de figura con ropa (--revisar): brazo que cuelga junto a la cadera
+  (separar la muñeca 1-3 mm), entrepierna (elipsoide de tela, k 1,2), fondo de la axila (elipsoide de
+  tela, k 0,9) y barbilla sobre el cuello de la camiseta con la cabeza baja (relleno de garganta). Para
+  medirlas: columnas verticales del campo buscando «fuera» entre dos «dentro» y quedarse con las que
+  tienen distancia > 0,15 dentro del hueco (las demás son roces de la rejilla).
+- Antebrazo alzado sobre la propia cabeza: dejar >= 2 mm. Huella del derecho a >= 0,6 mm de la ranura.
+- Genus 1 en cada premio (piernas + base). Medidas a escala 1: izquierdo 81 × 40 × 101,5 y derecho
+  77,2 × 40 × 101,6 (la mano alzada sobresale 7 mm de su base, por encima de la del compañero).

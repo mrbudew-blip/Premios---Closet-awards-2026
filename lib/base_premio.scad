@@ -322,3 +322,88 @@ module base_premio(titulo = "", fecha = "28/12/2026", escala = 1, colores = true
         translate([0, 0, ALTURA_TOTAL - EMBED]) children();
     }
 }
+
+// =====================================================================
+//  VARIANTE «DÚO DEL AÑO»: dos premios que encajan como piezas de puzle
+//
+//      base_duo(titulo="Dúo del año", lado=+1) { figura_izquierda(); }   // lleva el saliente
+//      base_duo(titulo="Dúo del año", lado=-1) { figura_derecha(); }     // lleva el hueco
+//
+//  Misma base, colores y placa que el resto. Solo cambia el lado por el que se unen: ahí la base
+//  no se estrecha ni tiene biseles (cara vertical y plana en x = lado * PL_W/2), para que las dos
+//  queden pegadas sin hueco, y lleva el encaje de puzle de arriba abajo (se ve desde arriba).
+//  Para montarlas, el premio de la derecha se baja desde arriba sobre el saliente del izquierdo.
+// =====================================================================
+DUO_X       = PL_W / 2;  // plano de unión, medido desde el centro de cada premio
+DUO_CUELLO  = 6;         // ancho del cuello del saliente
+DUO_BOLA    = 10.5;      // diámetro de la cabeza redonda del saliente
+DUO_SALE    = 11;        // cuánto sobresale el saliente del plano de unión
+DUO_HOLGURA = 0.2;       // holgura por lado entre el saliente y el hueco (resina)
+DUO_Y       = 0;         // posición del encaje de delante (-) a atrás (+)
+DUO_REDONDEO = 0.8;      // redondeo de las esquinas del contorno del encaje
+
+// losa fina de ancho w y fondo d, centrada, que en el lado de unión llega siempre a DUO_X
+module caja_duo(w, d, lado, h = 0.01) {
+    x0 = lado > 0 ? -w / 2 : -DUO_X;
+    x1 = lado > 0 ?  DUO_X :  w / 2;
+    translate([x0, -d / 2, 0]) cube([x1 - x0, d, h]);
+}
+
+module zocalo_duo(lado) {
+    b1 = 0.6;  b2 = 1.5;   // los mismos biseles que zocalo(), salvo en el lado de unión
+    hull() {
+        caja_duo(PL_W - 2*b1, PL_D - 2*b1, lado);
+        translate([0, 0, b1])          caja_duo(PL_W, PL_D, lado);
+        translate([0, 0, PL_H - b2])   caja_duo(PL_W, PL_D, lado);
+        translate([0, 0, PL_H - 0.01]) caja_duo(PL_W - 2*b2, PL_D - 2*b2, lado);
+    }
+}
+
+module bloque_duo(lado) {
+    ch = 0.8;
+    t  = (BLK_H - ch) / BLK_H;
+    w1 = lerp(BLK_BW, BLK_TW, t);
+    d1 = lerp(BLK_BD, BLK_TD, t);
+    translate([0, 0, PL_H - 0.01]) hull() {
+        caja_duo(BLK_BW, BLK_BD, lado);
+        translate([0, 0, BLK_H - ch])   caja_duo(w1, d1, lado);
+        translate([0, 0, BLK_H - 0.01]) caja_duo(BLK_TW - 2*ch, BLK_TD - 2*ch, lado);
+    }
+}
+
+// contorno del saliente visto desde arriba, en coordenadas del premio de la izquierda
+// (empieza un poco dentro de la base para fundirse con ella)
+module encaje_2d() {
+    xb = DUO_X + DUO_SALE - DUO_BOLA / 2;            // centro de la cabeza redonda
+    offset(r = DUO_REDONDEO, $fn = 24) offset(delta = -DUO_REDONDEO)    // redondea las esquinas de fuera
+    offset(r = -DUO_REDONDEO, $fn = 24) offset(delta = DUO_REDONDEO)    // y las de dentro (cuello)
+    translate([0, DUO_Y]) union() {
+        translate([DUO_X - 2, -DUO_CUELLO / 2]) square([xb - DUO_X + 2, DUO_CUELLO]);
+        translate([xb, 0]) circle(d = DUO_BOLA, $fn = 96);
+    }
+}
+
+// saliente (premio de la izquierda) y hueco (premio de la derecha), de abajo arriba
+module saliente_duo() linear_extrude(ALTURA_TOTAL) encaje_2d();
+module hueco_duo()
+    translate([-PL_W, 0, -1]) linear_extrude(ALTURA_TOTAL + 2) offset(delta = DUO_HOLGURA) encaje_2d();
+
+module cuerpo_negro_duo(titulo, fecha, lado) {
+    difference() {
+        union() {
+            zocalo_duo(lado);
+            bloque_duo(lado);
+            if (lado > 0) saliente_duo();
+        }
+        sobre_cara_frontal() grabado_3d(titulo, fecha);
+        if (lado < 0) hueco_duo();
+    }
+}
+
+module base_duo(titulo = "Dúo del año", fecha = "28/12/2026", lado = 1, escala = 1, colores = true) {
+    scale(escala) {
+        color(colores ? "#202020" : undef) cuerpo_negro_duo(titulo, fecha, lado);
+        color(colores ? "#d4a017" : undef) placa(titulo, fecha);
+        translate([0, 0, ALTURA_TOTAL - EMBED]) children();
+    }
+}
