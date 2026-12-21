@@ -38,9 +38,15 @@ def _base_camara(vista, arriba=(0, 0, 1)):
     return f, r, u
 
 
-def render(piezas, vista, ancho_px=1100, margen=0.06):
-    """piezas: lista de (Manifold, función color(centros, normales) -> rgb). Devuelve imagen RGB."""
-    f, r, u = _base_camara(vista)
+LUCES_ARRIBA = ([0.4, -0.8, 0.9], [-0.8, -0.3, 0.4], [0.3, 0.9, 0.6])
+LUCES_ABAJO = ([0.4, -0.8, -0.9], [-0.8, -0.3, -0.4], [0.3, 0.9, -0.6])
+
+
+def render(piezas, vista, ancho_px=1100, margen=0.06, arriba=(0, 0, 1), luces=LUCES_ARRIBA,
+           paso_min=0.0, con_encuadre=False):
+    """piezas: lista de (Manifold, función color(centros, normales) -> rgb). Devuelve imagen RGB
+    (y, con con_encuadre, también (x0, x1, y0, y1) en mm del plano de la imagen)."""
+    f, r, u = _base_camara(vista, arriba)
     # encuadre con las cajas de todas las piezas
     esquinas = []
     for m, _ in piezas:
@@ -53,10 +59,10 @@ def render(piezas, vista, ancho_px=1100, margen=0.06):
     x0 -= margen * w; x1 += margen * w; y0 -= margen * h; y1 += margen * h
     esc = ancho_px / (x1 - x0)
     alto_px = int(np.ceil((y1 - y0) * esc))
-    paso = 0.7 / esc                                              # triángulos más pequeños que un píxel
+    paso = max(0.7 / esc, paso_min)                               # triángulos más pequeños que un píxel
     Z = np.full(alto_px * ancho_px, np.inf)
     C = np.ones((alto_px * ancho_px, 3))
-    luces = [np.array(l) / np.linalg.norm(l) for l in ([0.4, -0.8, 0.9], [-0.8, -0.3, 0.4], [0.3, 0.9, 0.6])]
+    luces = [np.array(l, float) / np.linalg.norm(l) for l in luces]
     pot = [0.75, 0.35, 0.25]
     for m, color in piezas:
         V, F = SP.malla(m.refine_to_length(paso))
@@ -66,12 +72,28 @@ def render(piezas, vista, ancho_px=1100, margen=0.06):
         vis = (n @ f) < 0
         a, b, c, n = a[vis], b[vis], c[vis], n[vis]
         cen = (a + b + c) / 3
-        base_rgb = color(cen, n)
-        lam = sum(p * np.clip(n @ l, 0, None) for p, l in zip(pot, luces))
         hv = luces[0] - f; hv /= np.linalg.norm(hv)
-        spec = np.clip(n @ hv, 0, None) ** 40
-        rgb = np.clip(base_rgb * (0.22 + lam[:, None]) + 0.55 * spec[:, None], 0, 1)
-        for P in (cen, a, b, c):
+
+        def sombrear(P, n):
+            lam = sum(p * np.clip(n @ l, 0, None) for p, l in zip(pot, luces))
+            spec = np.clip(n @ hv, 0, None) ** 40
+            return np.clip(color(P, n) * (0.22 + lam[:, None]) + 0.55 * spec[:, None], 0, 1)
+
+        rgb = sombrear(cen, n)
+        muestras = [(P, rgb) for P in (cen, a, b, c)]
+        # refine_to_length deja algunos triángulos alargados mayores que un píxel (caras planas
+        # grandes): se muestrean por dentro con una rejilla baricéntrica para no dejar huecos
+        lado = np.max(np.linalg.norm(np.stack([b - a, c - b, a - c]), axis=2), axis=0) * esc
+        N = np.ceil(lado / 0.6).astype(int)
+        for k in np.unique(N[N >= 2]):
+            sel = N == k
+            ij = np.array([(i, j) for i in range(k + 1) for j in range(k + 1 - i)], float) / k
+            w = np.c_[ij, 1 - ij.sum(1)]
+            P = (w[None, :, 0, None] * a[sel][:, None] + w[None, :, 1, None] * b[sel][:, None]
+                 + w[None, :, 2, None] * c[sel][:, None]).reshape(-1, 3)
+            nn = np.repeat(n[sel], len(w), axis=0)
+            muestras.append((P, sombrear(P, nn)))
+        for P, rgb in muestras:
             px = ((P @ r - x0) * esc).astype(int)
             py = ((y1 - P @ u) * esc).astype(int)
             ok = (px >= 0) & (px < ancho_px) & (py >= 0) & (py < alto_px)
@@ -88,7 +110,7 @@ def render(piezas, vista, ancho_px=1100, margen=0.06):
     lleno = np.isfinite(Z).reshape(alto_px, ancho_px)
     img = C.reshape(alto_px, ancho_px, 3)
     # tapar los píxeles sueltos que quedaron sin muestra dentro de las piezas
-    for _ in range(2):
+    for _ in range(3):
         vec = ndimage.uniform_filter(lleno.astype(float), 3)
         hueco = (~lleno) & (vec > 0.55)
         if not hueco.any():
@@ -97,7 +119,7 @@ def render(piezas, vista, ancho_px=1100, margen=0.06):
         img[hueco] = suma[hueco] / vec[hueco][:, None]
         lleno |= hueco
     img[~lleno] = 1.0
-    return img
+    return (img, (x0, x1, y0, y1)) if con_encuadre else img
 
 
 def color_fijo(rgb):

@@ -20,6 +20,7 @@ Los premios originales (base y figura en una sola pieza) **no se han tocado**: s
 | `bases/` | `Premio_NN_<Nombre>_Base.stl`: la base de cada premio, con sus agujeros. |
 | `figuras/` | `Premio_NN_<Nombre>_Figura.stl`: la figura de cada premio, con sus tetones. |
 | `prueba_encaje/` | Una pieza pequeña de prueba para comprobar el encaje antes de imprimir los premios. |
+| `imagenes/` | Cómo queda cada premio por partes: `00_Todos_los_premios.png` (los 11 juntos) y una lámina por premio, `NN_<Nombre>_piezas.png`, con la base (en 3/4 y desde arriba, con los agujeros), la figura (en 3/4 y desde abajo, con los tetones) y el premio montado. |
 | `comprobaciones/` | Imágenes de cada premio (unión vista desde arriba, corte por los tetones, vista 3D y placa) y `informe.json` con todas las medidas. |
 | `herramientas/` | Los programas que han generado todo (por si hay que repetirlo). |
 
@@ -106,11 +107,13 @@ del proyecto:
 ```
 python Premios_Por_Partes/herramientas/separar_premios.py --origen <carpeta con los premio_*.stl> --holgura 0.20
 python Premios_Por_Partes/herramientas/dibujar_comprobaciones.py
+python Premios_Por_Partes/herramientas/dibujar_piezas.py
+python Premios_Por_Partes/herramientas/dibujar_piezas.py --resumen
 ```
 
 `--origen` es la carpeta con los STL completos de los premios (`premio_mvp.stl`, `premio_correa.stl`...): los de
 la Release `stl-v1` o los que genera `herramientas\exportar_todos.ps1` en `salida\stl\`. Si cambias un premio
-original, se vuelve a exportar con `exportar_todos.ps1` y se repiten estos dos comandos. `--solo mvp,correa`
+original, se vuelve a exportar con `exportar_todos.ps1` y se repiten estos comandos. `--solo mvp,correa`
 rehace solo esos premios. Las posiciones y medidas de los tetones de cada premio están explicadas en
 `herramientas/anclajes.py`.
 
