@@ -212,7 +212,7 @@ def procesar(carpeta, nombre, titulo, escala, origen, holgura, informe):
     base_out = os.path.join(RAIZ, "bases", f"Premio_{num:02d}_{nombre}_Base.stl")
     fig_out = os.path.join(RAIZ, "figuras", f"Premio_{num:02d}_{nombre}_Figura.stl")
     cfg = A.ANCLAJES[carpeta]
-    res = dict(carpeta=carpeta, titulo=titulo, escala=escala, base=os.path.relpath(base_out, RAIZ))
+    res = dict(carpeta=carpeta, titulo=titulo, escala=escala, base=os.path.relpath(base_out, RAIZ).replace("\\", "/"))
 
     if cfg is None:       # premio sin figura: la base es el premio entero, copiado byte a byte
         shutil.copyfile(ruta, base_out)
@@ -229,6 +229,13 @@ def procesar(carpeta, nombre, titulo, escala, origen, holgura, informe):
     zf = zt + DZ_FIG
     base0 = orig.trim_by_plane((0.0, 0.0, -1.0), -zt)
     fig0 = orig.trim_by_plane((0.0, 0.0, 1.0), zf)
+    if cfg.get("base_extra"):
+        # partes de la base que asoman por encima del corte (el saliente del encaje del Dúo llega a
+        # z = 27): dentro de estas cajas todo es base y nada es figura
+        K = union([m3d.Manifold.cube((x1 - x0, y1 - y0, 2.0)).translate((x0, y0, zt - 1.0))
+                   for x0, y0, x1, y1 in cfg["base_extra"]])
+        base0 = base0 + interseccion(orig, K)
+        fig0 = fig0 - K
 
     # huella de la figura sobre la base y colocación de los tetones
     geo = huella(fig0, zf + 0.0005)
@@ -296,7 +303,7 @@ def procesar(carpeta, nombre, titulo, escala, origen, holgura, informe):
     cm_dist = casco.exterior.distance(Point(cm[0], cm[1])) * (1 if cm_dentro else -1)
 
     res.update(
-        figura=os.path.relpath(fig_out, RAIZ), sin_figura=False, z_corte=zt,
+        figura=os.path.relpath(fig_out, RAIZ).replace("\\", "/"), sin_figura=False, z_corte=zt,
         anclaje=dict(modo=cfg["modo"], n=len(pos), d=cfg["d"], L=cfg["L"], agujero_d=round(cfg["d"] + 2 * holgura, 3),
                      agujero_prof=round(cfg["L"] + A.FONDO_EXTRA, 3), holgura=holgura, chaflan_boca=cfg["ch"],
                      posiciones=[[round(x, 3), round(y, 3)] for x, y in pos]),

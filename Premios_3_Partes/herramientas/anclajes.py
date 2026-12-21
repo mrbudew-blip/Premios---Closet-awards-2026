@@ -62,6 +62,14 @@ ANCLAJES = {
 
     # Desaparecid@: el premio no tiene figura (a propósito). Su base va entera, sin agujeros.
     "desaparecido": None,
+
+    # Dúo del año: DOS premios que encajan como un puzle (base_duo de lib/base_premio.scad). Cada figura
+    # se apoya en sus dos zapatillas (huella de 54 mm², radio inscrito 2,4 mm): un tetón por pie, como el
+    # MVP, a unos 16 mm uno de otro. En el izquierdo, el saliente del encaje llega a z = 27, 0,01 mm por
+    # encima del corte: esa caja (base_extra, x0 y0 x1 y1) se queda entera en la base; si no, saldría con
+    # la figura como una lámina suelta. Los agujeros quedan a > 3 mm de la ranura del premio derecho.
+    "duo_izq": dict(modo="polo", d=2.4, L=5.0, ch=0.25, rim=0.6, base_extra=[(32.0, -6.5, 47.0, 6.5)]),
+    "duo_der": dict(modo="polo", d=2.4, L=5.0, ch=0.25, rim=0.6),
 }
 
 # Orden y nombres de los archivos (Premio_NN_<Nombre>_Base.stl / _Figura.stl)
@@ -77,4 +85,6 @@ PREMIOS = [
     ("sabio", "Sabio", "Más sabi@", 1.0),
     ("correa", "Correa", "Correa del año", 1.0),
     ("closet", "Closet", "2026 EDITION (Closet)", 1.0),
+    ("duo_izq", "Duo_Izquierdo", "Dúo del año (izquierdo)", 1.0),
+    ("duo_der", "Duo_Derecho", "Dúo del año (derecho)", 1.0),
 ]
